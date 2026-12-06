@@ -1,4 +1,6 @@
-import { defineConfig, devices } from '@playwright/test';
+import { defineConfig } from '@playwright/test';
+import 'dotenv/config';
+import type { MyOptions } from './fixture/advanced/shop';
 /**
  * Read environment variables from file.
  * https://github.com/motdotla/dotenv
@@ -11,11 +13,15 @@ import 'dotenv/config';
 /**npx playwright test --ui
  * See https://playwright.dev/docs/test-configuration.
  */
-export default defineConfig({
+export default defineConfig<MyOptions>({
   timeout:60*1000,
   testDir: './e2e',
+  testMatch: '**/advanced-fixtures.spec.ts',
   /* Run tests in files in parallel */
+
   fullyParallel: true,
+
+  workers: 2,
   // /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
   // /* Retry on CI only */
@@ -37,12 +43,12 @@ export default defineConfig({
 
   /* Configure projects for major browsers */
   projects: [
-    {
+   /* {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
     },
 
-   {
+    {
      name: 'firefox',
     use: { ...devices['Desktop Firefox'] },
    },
@@ -50,8 +56,19 @@ export default defineConfig({
     {
      name: 'webkit',
      use: { ...devices['Desktop Safari'] },
-   },
-
+   },*/
+  {
+    name: 'usd',
+    use: {
+      currency: 'USD',
+    },
+  },
+  {
+    name: 'eu',
+    use: {
+      currency: 'EUR',
+    },
+  },
     /* Test against mobile viewports. */
     // {
     //   name: 'Mobile Chrome',
@@ -82,8 +99,3 @@ export default defineConfig({
 
   
 });
-
-
-
-
-
