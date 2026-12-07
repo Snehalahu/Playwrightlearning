@@ -13,3 +13,7 @@ export const signupPage = () =>
 export const shopPage = () =>
   `/testing/cross-browser/shop?a=${process.env.SHOP_ASSIGNMENT_TOKEN}`;
 
+import { env } from './env';
+export const frameworkLoginPage = () =>
+  `${env.baseUrl}/testing/framework-setup/login?a=${env.assignmentToken}`;
+

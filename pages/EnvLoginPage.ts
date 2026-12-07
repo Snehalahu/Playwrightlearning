@@ -1,23 +1,27 @@
+
 import type { Page, Locator } from '@playwright/test';
+import { frameworkLoginPage } from '../utils/urls';
 
 export class EnvLoginPage {
-  readonly email: Locator;
-  readonly password: Locator;
-  readonly submitButton: Locator;
+  private readonly email: Locator;
+  private readonly password: Locator;
+  private readonly submitButton: Locator;
+
   readonly successMessage: Locator;
   readonly errorMessage: Locator;
 
-  constructor(private page: Page) {
-    this.email = this.page.getByTestId('env-email');
-    this.password = this.page.getByTestId('env-password');
-    this.submitButton = this.page.getByTestId('env-submit');
-    this.successMessage = this.page.getByRole('status').first();
-    this.errorMessage = this.page.getByRole('alert').first();
+  constructor(private readonly page: Page) {
+    this.email = page.getByTestId('env-email');
+    this.password = page.getByTestId('env-password');
+    this.submitButton = page.getByTestId('env-submit');
+
+    this.successMessage = page.getByRole('status').first();
+    this.errorMessage = page.getByRole('alert').first();
   }
 
-  async navigate(baseUrl: string) {
-    await this.page.goto(baseUrl);
-  }
+  async navigate() {
+  await this.page.goto(frameworkLoginPage());
+}
 
   async signIn(email: string, password: string) {
     await this.email.fill(email);

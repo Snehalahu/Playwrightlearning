@@ -1,9 +1,27 @@
-import dotenv from "dotenv";
+function required(name: string): string {
+  const value = process.env[name];
 
-dotenv.config();
+  if (!value) {
+    throw new Error(`Missing environment variable: ${name}`);
+  }
+
+  return value;
+}
 
 export const env = {
-  baseUrl: process.env.BASE_URL!,
-  password:process.env.DEMO_PASSWORD!,
-  email:process.env.DEMO_EMAIL!,
+  get baseUrl() {
+    return required('BASE_URL');
+  },
+
+  get email() {
+    return required('DEMO_EMAIL');
+  },
+
+  get password() {
+    return required('DEMO_PASSWORD');
+  },
+
+  get assignmentToken() {
+    return required('ASSIGNMENT_TOKEN');
+  },
 };

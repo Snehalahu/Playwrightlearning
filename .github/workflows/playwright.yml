@@ -44,7 +44,9 @@ jobs:
 
       - name: Run Parameterized and Parallel Tests
         run: >
+          
           npx playwright test
+          envtests.spec.ts
           greet.spec.ts
           chat.spec.ts
           coupons.spec.ts
