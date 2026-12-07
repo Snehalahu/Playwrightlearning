@@ -17,9 +17,14 @@ jobs:
 
     env:
       BASE_URL: ${{ secrets.BASE_URL }}
-      DEMO_PASSWORD: ${{ secrets.DEMO_PASSWORD }}
       DEMO_EMAIL: ${{ secrets.DEMO_EMAIL }}
-
+      DEMO_PASSWORD: ${{ secrets.DEMO_PASSWORD }}
+      ASSIGNMENT_TOKEN: ${{ secrets.ASSIGNMENT_TOKEN }}
+      NEW_ASSIGNMENTTOKEN: ${{ secrets.NEW_ASSIGNMENTTOKEN }}
+      PARALLEL_ASSIGNMENT_TOKEN: ${{ secrets.PARALLEL_ASSIGNMENT_TOKEN }}
+      FIXTURE_ASSIGNMENT_TOKEN: ${{ secrets.FIXTURE_ASSIGNMENT_TOKEN }}
+      PARAMETERIZED_TOKEN: ${{ secrets.PARAMETERIZED_TOKEN }}
+      
     steps:
 
     - uses: actions/checkout@v6
@@ -30,6 +35,9 @@ jobs:
 
     - name: Install dependencies
       run: npm ci
+
+    - name: Run Playwright Tests
+      run: npx playwright test
     
     - name: Run Tagged Tests
       run: npx playwright test --grep "@fast|@slow"

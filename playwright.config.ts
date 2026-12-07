@@ -1,7 +1,12 @@
-
+import dotenv from 'dotenv';
+import path from 'path';
+dotenv.config({ path: path.resolve(__dirname, '.env') });
+import type { TestOptions } from './e2e/parameterized-fixtures';
 import { defineConfig, devices } from '@playwright/test';
-import 'dotenv/config';
 import type { MyOptions } from './fixture/advanced/shop';
+dotenv.config({
+  path: path.resolve(__dirname, '.env'),
+});
 /**
  * Read environment variables from file.
  * https://github.com/motdotla/dotenv
@@ -14,7 +19,7 @@ import 'dotenv/config';
 /**npx playwright test --ui
  * See https://playwright.dev/docs/test-configuration.
  */
-export default defineConfig<MyOptions>({
+export default defineConfig<MyOptions & TestOptions>({
   timeout:60*1000,
   testDir: './e2e',
  // testMatch: [
@@ -50,7 +55,19 @@ maxFailures: process.env.CI ? 10 : undefined,
 
   /* Configure projects for major browsers */
   projects: [
-    {
+     {
+    name: 'alice',
+    use: {
+      person: 'Alice',
+    },
+  },
+  {
+    name: 'bob',
+    use: {
+      person: 'Bob',
+    },
+  },
+    /*{
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
     },
@@ -62,7 +79,7 @@ maxFailures: process.env.CI ? 10 : undefined,
     {
       name: 'mobile',
       use: { ...devices['Pixel 7'] },
-    },
+    },*/
   ],
 });
 

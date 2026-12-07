@@ -5,7 +5,7 @@ test.describe('annotations practice page', { tag: '@practice' }, () => {
 
   test.beforeEach(async ({ page }) => {
     await page.goto(
-      `/testing/annotations/lab?a=${process.env.ASSIGNMENT_TOKEN}`
+      `/testing/annotations/lab?a=${process.env.PARAMETERIZED_TOKEN}`
     );
   });
   test('SAVE10 takes 10% off', {

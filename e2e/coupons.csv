@@ -1,0 +1,5 @@
+
+code,expected
+SAVE10,Total: $90.00
+SAVE25,Total: $75.00
+BOGUS,Invalid coupon
