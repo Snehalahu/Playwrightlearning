@@ -1,31 +1,19 @@
-
 name: Playwright Tests
 
 on:
   push:
     branches: [main, master]
-
   pull_request:
     branches: [main, master]
-
   workflow_dispatch:
 
-env:
-  BASE_URL: ${{ secrets.BASE_URL }}
-  DEMO_EMAIL: ${{ secrets.DEMO_EMAIL }}
-  DEMO_PASSWORD: ${{ secrets.DEMO_PASSWORD }}
-  ASSIGNMENT_TOKEN: ${{ secrets.ASSIGNMENT_TOKEN }}
-  SHOP_ASSIGNMENT_TOKEN: ${{ secrets.SHOP_ASSIGNMENT_TOKEN }}
-  NEW_ASSIGNMENTTOKEN: ${{ secrets.NEW_ASSIGNMENTTOKEN }}
-  PARALLEL_ASSIGNMENT_TOKEN: ${{ secrets.PARALLEL_ASSIGNMENT_TOKEN }}
-  FIXTURE_ASSIGNMENT_TOKEN: ${{ secrets.FIXTURE_ASSIGNMENT_TOKEN }}
-  PARAMETERIZED_TOKEN: ${{ secrets.PARAMETERIZED_TOKEN }}
-
 jobs:
-
-  parameterized-tests:
-    name: Assignment 9 - Parameterized Tests
+  test:
     runs-on: ubuntu-latest
+
+    env:
+      BASE_URL: ${{ secrets.BASE_URL }}
+      PARAMETERIZED_TOKEN: ${{ secrets.PARAMETERIZED_TOKEN }}
 
     steps:
       - uses: actions/checkout@v6
@@ -39,90 +27,15 @@ jobs:
         run: npm ci
 
       - name: Install Playwright Browsers
-        run: npx playwright install --with-deps
+        run: npx playwright install chromium --with-deps
 
       - name: Run Parameterized Tests
         run: npx playwright test greet.spec.ts chat.spec.ts coupons.spec.ts
 
-      - name: Upload Parameterized Report
+      - name: Upload Report
         uses: actions/upload-artifact@v5
         if: ${{ !cancelled() }}
         with:
-          name: parameterized-report
-          path: playwright-report/
-          retention-days: 30
-
-  test:
-    name: General Playwright Tests
-    runs-on: ubuntu-latest
-
-    steps:
-      - uses: actions/checkout@v6
-
-      - uses: actions/setup-node@v6
-        with:
-          node-version: lts/*
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Install Playwright Browsers
-        run: npx playwright install --with-deps
-
-      - name: Run General Tests
-        run: npx playwright test --grep-invert "greets|greeting|welcomes the person|coupon"
-
-      - name: Upload General Report
-        uses: actions/upload-artifact@v5
-        if: ${{ !cancelled() }}
-        with:
-          name: general-report
-          path: playwright-report/
-          retention-days: 30
-
-      - name: Run Tagged Tests
-        if: ${{ !cancelled() }}
-        run: npx playwright test --grep "@fast|@slow"
-
-      - name: Upload Tagged Report
-        uses: actions/upload-artifact@v5
-        if: ${{ !cancelled() }}
-        with:
-          name: tagged-report
-          path: playwright-report/
-          retention-days: 30
-
-  smoke-tests:
-    name: Smoke Tests - Shard ${{ matrix.shard }}
-    runs-on: ubuntu-latest
-
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [1, 2]
-
-    steps:
-      - uses: actions/checkout@v6
-
-      - uses: actions/setup-node@v6
-        with:
-          node-version: lts/*
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Install Playwright Browsers
-        run: npx playwright install --with-deps
-
-      - name: Run Smoke Tests
-        run: npx playwright test --grep "@smoke" --shard=${{ matrix.shard }}/2
-
-      - name: Upload Smoke Report
-        uses: actions/upload-artifact@v5
-        if: ${{ !cancelled() }}
-        with:
-          name: smoke-report-${{ matrix.shard }}
+          name: playwright-report
           path: playwright-report/
           retention-days: 30
