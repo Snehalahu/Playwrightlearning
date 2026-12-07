@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { practicePage } from './practice-page';
+import { practicePage } from '../utils/urls';
 
 test.describe('Parallel reports', () => {
   test.describe.configure({ mode: 'parallel' });

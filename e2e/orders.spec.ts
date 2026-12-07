@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { practicePage } from './practice-page';
+import { practicePage } from '../utils/urls';
 
 test('create an order', async ({ page }, testInfo) => {
  const id = `order-${testInfo.testId}`;

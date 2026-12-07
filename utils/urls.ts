@@ -12,3 +12,4 @@ export const signupPage = () =>
 
 export const shopPage = () =>
   `/testing/cross-browser/shop?a=${process.env.SHOP_ASSIGNMENT_TOKEN}`;
+

@@ -13,7 +13,7 @@ test('checks out two products', async ({ loginPage, productsPage, cartPage }) =>
 });
 */
 import { test, expect } from '@playwright/test';
-import { practicePage } from './practice-page';
+import { practicePage } from '../utils/urls';
 
 test.describe('Checkout', () => {
   test.describe.configure({ mode: 'serial' });
