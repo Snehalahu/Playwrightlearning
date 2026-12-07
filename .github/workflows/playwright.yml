@@ -30,6 +30,9 @@ jobs:
 
     - name: Install dependencies
       run: npm ci
+    
+    - name: Run Tagged Tests
+      run: npx playwright test --grep "@fast|@slow"
 
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps

@@ -1,4 +1,5 @@
-import { defineConfig } from '@playwright/test';
+
+import { defineConfig, devices } from '@playwright/test';
 import 'dotenv/config';
 import type { MyOptions } from './fixture/advanced/shop';
 /**
@@ -16,11 +17,11 @@ import 'dotenv/config';
 export default defineConfig<MyOptions>({
   timeout:60*1000,
   testDir: './e2e',
-  testMatch: [
-  '**/reports.spec.ts',
-  '**/orders.spec.ts',
-  '**/checkout.spec.ts',
-],
+ // testMatch: [
+ // '**/reports.spec.ts',
+ // '**/orders.spec.ts',
+ // '**/checkout.spec.ts',
+//],
   /* Run tests in files in parallel */
 fullyParallel: true,
 workers: process.env.CI ? 2 : undefined,
@@ -49,7 +50,7 @@ maxFailures: process.env.CI ? 10 : undefined,
 
   /* Configure projects for major browsers */
   projects: [
-   /* {
+    {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
     },
@@ -58,12 +59,18 @@ maxFailures: process.env.CI ? 10 : undefined,
      name: 'firefox',
     use: { ...devices['Desktop Firefox'] },
    },
-
     {
-     name: 'webkit',
-     use: { ...devices['Desktop Safari'] },
-   },*/
-  {
+      name: 'mobile',
+      use: { ...devices['Pixel 7'] },
+    },
+  ],
+});
+
+   // {
+   //  name: 'webkit',
+    // use: { ...devices['Desktop Safari'] },
+  // },*/
+ /*  {
     name: 'usd',
     use: {
       currency: 'USD',
@@ -94,7 +101,7 @@ maxFailures: process.env.CI ? 10 : undefined,
     //   name: 'Google Chrome',
     //   use: { ...devices['Desktop Chrome'], channel: 'chrome' },
     // },
-  ],
+  //],
 
   /* Run your local dev server before starting the tests */
   // webServer: {
@@ -104,4 +111,4 @@ maxFailures: process.env.CI ? 10 : undefined,
   // },
 
   
-});
+//});
