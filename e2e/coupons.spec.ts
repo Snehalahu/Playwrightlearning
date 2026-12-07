@@ -1,3 +1,4 @@
+
 import { test, expect } from '@playwright/test';
 import { parameterizedPage } from '../utils/urls';
 import fs from 'fs';
@@ -9,21 +10,26 @@ type Coupon = {
   expected: string;
 };
 
-const records = parse(
- fs.readFileSync(path.join(__dirname, '../test-data/coupons.csv')),
+const coupons = parse<Coupon>(
+  fs.readFileSync(
+    path.join(__dirname, '../test-data/coupons.csv'),
+    'utf-8'
+  ),
   {
     columns: true,
     skip_empty_lines: true,
+    trim: true,
   }
-) as Coupon[];
+);
 
-for (const rec of records) {
-  test(`coupon ${rec.code}`, async ({ page }) => {
+for (const { code, expected } of coupons) {
+  test(`coupon ${code}`, async ({ page }) => {
     await page.goto(parameterizedPage());
-    await page.getByTestId('coupon-code').fill(rec.code);
+
+    await page.getByTestId('coupon-code').fill(code);
     await page.getByTestId('coupon-apply').click();
 
     await expect(page.getByTestId('coupon-result'))
-      .toHaveText(rec.expected);
+      .toHaveText(expected);
   });
 }

@@ -1,13 +1,13 @@
 
 import type { Page } from '@playwright/test';
+import { shopPage } from '../utils/urls';
 
 export class LoginPage {
   constructor(private page: Page) {}
 
   async open() {
-  await this.page.goto(`/testing/cross-browser/shop?a=${process.env.SHOP_ASSIGNMENT_TOKEN}`
- );
-}
+    await this.page.goto(shopPage());
+  }
 
   async signIn(email: string, password: string) {
     await this.page.getByTestId('shop-email').fill(email);
@@ -15,5 +15,3 @@ export class LoginPage {
     await this.page.getByTestId('shop-signin').click();
   }
 }
-
-

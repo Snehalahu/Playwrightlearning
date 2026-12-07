@@ -15,10 +15,12 @@ export const test = base.extend<TestOptions>({
       description: person,
     });
 
-    await page.goto( parameterizedPage());
+    await page.goto(parameterizedPage());
     await page.getByLabel('User Name').fill(person);
     await page.getByText('Enter chat room').click();
 
     await use(page);
   },
 });
+
+export { expect } from '@playwright/test';
