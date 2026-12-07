@@ -1,3 +1,4 @@
+
 name: Playwright Tests
 
 on:
@@ -11,8 +12,20 @@ jobs:
   test:
     runs-on: ubuntu-latest
 
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+
     env:
       BASE_URL: ${{ secrets.BASE_URL }}
+      DEMO_EMAIL: ${{ secrets.DEMO_EMAIL }}
+      DEMO_PASSWORD: ${{ secrets.DEMO_PASSWORD }}
+      ASSIGNMENT_TOKEN: ${{ secrets.ASSIGNMENT_TOKEN }}
+      SHOP_ASSIGNMENT_TOKEN: ${{ secrets.SHOP_ASSIGNMENT_TOKEN }}
+      NEW_ASSIGNMENTTOKEN: ${{ secrets.NEW_ASSIGNMENTTOKEN }}
+      PARALLEL_ASSIGNMENT_TOKEN: ${{ secrets.PARALLEL_ASSIGNMENT_TOKEN }}
+      FIXTURE_ASSIGNMENT_TOKEN: ${{ secrets.FIXTURE_ASSIGNMENT_TOKEN }}
       PARAMETERIZED_TOKEN: ${{ secrets.PARAMETERIZED_TOKEN }}
 
     steps:
@@ -29,13 +42,20 @@ jobs:
       - name: Install Playwright Browsers
         run: npx playwright install chromium --with-deps
 
-      - name: Run Parameterized Tests
-        run: npx playwright test greet.spec.ts chat.spec.ts coupons.spec.ts
+      - name: Run Parameterized and Parallel Tests
+        run: >
+          npx playwright test
+          greet.spec.ts
+          chat.spec.ts
+          coupons.spec.ts
+          orders.spec.ts
+          reports.spec.ts
+          checkout.spec.ts
+          --shard=${{ matrix.shard }}/2
 
-      - name: Upload Report
-        uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v5
         if: ${{ !cancelled() }}
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.shard }}
           path: playwright-report/
           retention-days: 30
