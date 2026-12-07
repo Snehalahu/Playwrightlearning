@@ -42,11 +42,22 @@ jobs:
       - name: Install Playwright Browsers
         run: npx playwright install chromium --with-deps
 
+      - name: Run Framework Setup Tests
+        if: matrix.shard == 1
+        run: npx playwright test envtests.spec.ts
+
+      - name: Upload Framework Setup Report
+        if: ${{ !cancelled() && matrix.shard == 1 }}
+        uses: actions/upload-artifact@v5
+        with:
+          name: framework-setup-report
+          path: playwright-report/
+          retention-days: 30
+
       - name: Run Parameterized and Parallel Tests
+        if: ${{ !cancelled() }}
         run: >
-          
           npx playwright test
-          envtests.spec.ts
           greet.spec.ts
           chat.spec.ts
           coupons.spec.ts
