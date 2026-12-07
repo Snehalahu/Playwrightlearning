@@ -1,6 +1,6 @@
 
 import { Page, Locator } from '@playwright/test';
-
+import { signinPage } from '../utils/urls';
 export class SigninPage {
 
     private page: Page;
@@ -28,9 +28,7 @@ export class SigninPage {
     }
 
     async navigate() {
-        await this.page.goto(
-            'https://thedappled.com/testing/ui-automation/login?a=GrYU92vHBe3Y'
-        );
+        await this.page.goto(signinPage());
     }
 }
 

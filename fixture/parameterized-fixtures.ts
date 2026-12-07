@@ -1,6 +1,6 @@
 
 import { test as base } from '@playwright/test';
-import { parameterizedPage } from './parameterized-page';
+import { parameterizedPage } from '../utils/urls';
 
 export type TestOptions = {
   person: string;

@@ -1,4 +1,5 @@
 import type { Page, Locator } from '@playwright/test';
+import { signupPage } from '../utils/urls';
 
 export class SignupPage {
   readonly name: Locator;
@@ -29,9 +30,7 @@ export class SignupPage {
     this.successMessage = this.page.getByTestId('signup-success');
   }
 
-  async navigate() {
-    await this.page.goto(
-      'https://thedappled.com/testing/ui-automation/signup?a=GrYU92vHBe3Y'
-    );
-  }
+ async navigate() {
+    await this.page.goto(signupPage());
+}
 }

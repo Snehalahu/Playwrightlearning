@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { parameterizedPage } from './parameterized-page';
+import { parameterizedPage } from '../utils/urls';
 import fs from 'fs';
 import path from 'path';
 import { parse } from 'csv-parse/sync';
@@ -10,7 +10,7 @@ type Coupon = {
 };
 
 const records = parse(
-  fs.readFileSync(path.join(__dirname, 'coupons.csv')),
+ fs.readFileSync(path.join(__dirname, '../test-data/coupons.csv')),
   {
     columns: true,
     skip_empty_lines: true,

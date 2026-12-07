@@ -3,9 +3,9 @@ name: Playwright Tests
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [main, master]
   pull_request:
-    branches: [ main, master ]
+    branches: [main, master]
 
 jobs:
   test:
@@ -24,33 +24,32 @@ jobs:
       PARALLEL_ASSIGNMENT_TOKEN: ${{ secrets.PARALLEL_ASSIGNMENT_TOKEN }}
       FIXTURE_ASSIGNMENT_TOKEN: ${{ secrets.FIXTURE_ASSIGNMENT_TOKEN }}
       PARAMETERIZED_TOKEN: ${{ secrets.PARAMETERIZED_TOKEN }}
-      
+
     steps:
+      - uses: actions/checkout@v6
 
-    - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
 
-    - uses: actions/setup-node@v6
-      with:
-        node-version: lts/*
+      - name: Install dependencies
+        run: npm ci
 
-    - name: Install dependencies
-      run: npm ci
+      - name: Install Playwright Browsers
+        run: npx playwright install --with-deps
 
-    - name: Run Playwright Tests
-      run: npx playwright test
-    
-    - name: Run Tagged Tests
-      run: npx playwright test --grep "@fast|@slow"
+      - name: Run Playwright Tests
+        run: npx playwright test
 
-    - name: Install Playwright Browsers
-      run: npx playwright install --with-deps
+      - name: Run Tagged Tests
+        run: npx playwright test --grep "@fast|@slow"
 
-    - name: Run Smoke Tests
-      run: npx playwright test --grep "@smoke" --shard=${{ matrix.shard }}/2
+      - name: Run Smoke Tests
+        run: npx playwright test --grep "@smoke" --shard=${{ matrix.shard }}/2
 
-    - uses: actions/upload-artifact@v5
-      if: ${{ !cancelled() }}
-      with:
-        name: playwright-report-${{ matrix.shard }}
-        path: playwright-report/
-        retention-days: 30
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report-${{ matrix.shard }}
+          path: playwright-report/
+          retention-days: 30

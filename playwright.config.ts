@@ -1,24 +1,9 @@
 import dotenv from 'dotenv';
 import path from 'path';
 dotenv.config({ path: path.resolve(__dirname, '.env') });
-import type { TestOptions } from './e2e/parameterized-fixtures';
+import type { TestOptions } from './fixture/parameterized-fixtures';
 import { defineConfig, devices } from '@playwright/test';
 import type { MyOptions } from './fixture/advanced/shop';
-dotenv.config({
-  path: path.resolve(__dirname, '.env'),
-});
-/**
- * Read environment variables from file.
- * https://github.com/motdotla/dotenv
- */
-// import dotenv from 'dotenv';
-import 'dotenv/config';
-// import path from 'path';
-// dotenv.config({ path: path.resolve(__dirname, '.env') });
-
-/**npx playwright test --ui
- * See https://playwright.dev/docs/test-configuration.
- */
 export default defineConfig<MyOptions & TestOptions>({
   timeout:60*1000,
   testDir: './e2e',
@@ -54,19 +39,31 @@ maxFailures: process.env.CI ? 10 : undefined,
   },
 
   /* Configure projects for major browsers */
-  projects: [
-     {
+ 
+projects: [
+  {
+    name: 'default',
+    testIgnore: '**/chat.spec.ts',
+    use: {
+      browserName: 'chromium',
+    },
+  },
+  {
     name: 'alice',
+    testMatch: '**/chat.spec.ts',
     use: {
       person: 'Alice',
     },
   },
   {
     name: 'bob',
+    testMatch: '**/chat.spec.ts',
     use: {
       person: 'Bob',
     },
   },
+],
+
     /*{
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
@@ -80,7 +77,7 @@ maxFailures: process.env.CI ? 10 : undefined,
       name: 'mobile',
       use: { ...devices['Pixel 7'] },
     },*/
-  ],
+ // ],
 });
 
    // {
