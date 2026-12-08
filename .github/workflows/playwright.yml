@@ -17,7 +17,6 @@ jobs:
       DEMO_EMAIL: ${{ secrets.DEMO_EMAIL }}
       DEMO_PASSWORD: ${{ secrets.DEMO_PASSWORD }}
       ASSIGNMENT_TOKEN: ${{ secrets.ASSIGNMENT_TOKEN }}
-      SHOP_ASSIGNMENT_TOKEN: ${{ secrets.SHOP_ASSIGNMENT_TOKEN }}
       NEW_ASSIGNMENTTOKEN: ${{ secrets.NEW_ASSIGNMENTTOKEN }}
       PARALLEL_ASSIGNMENT_TOKEN: ${{ secrets.PARALLEL_ASSIGNMENT_TOKEN }}
       FIXTURE_ASSIGNMENT_TOKEN: ${{ secrets.FIXTURE_ASSIGNMENT_TOKEN }}
@@ -28,6 +27,9 @@ jobs:
       UI_SIGNUP_NAME: ${{ secrets.UI_SIGNUP_NAME }}
       UI_SIGNUP_EMAIL: ${{ secrets.UI_SIGNUP_EMAIL }}
       UI_SIGNUP_PASSWORD: ${{ secrets.UI_SIGNUP_PASSWORD }}
+      SHOP_ASSIGNMENT_TOKEN: ${{ secrets.SHOP_ASSIGNMENT_TOKEN }}
+      SHOP_EMAIL: ${{ secrets.SHOP_EMAIL }}
+      SHOP_PASSWORD: ${{ secrets.SHOP_PASSWORD }}
 
     steps:
       - uses: actions/checkout@v6
@@ -64,6 +66,16 @@ jobs:
           name: ui-automation-report
           path: playwright-report/
 
+      - name: Run Page Objects and Fixtures Tests
+        if: ${{ !cancelled() }}
+        run: npx playwright test shop-checkout.spec.ts
+
+      - name: Upload Page Objects Report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v5
+        with:
+          name: page-objects-report
+          path: playwright-report/
       - name: Run Parameterized Tests
         if: ${{ !cancelled() }}
         run: npx playwright test greet.spec.ts chat.spec.ts coupons.spec.ts

@@ -1,7 +1,7 @@
 
 import { test as base } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
-import { ProductsPage } from '../pages/ProductPage';
+import { ProductsPage } from '../pages/ProductsPage';
 import { CartPage } from '../pages/CartPage';
 
 type MyFixtures = {
@@ -11,14 +11,17 @@ type MyFixtures = {
 };
 
 export const test = base.extend<MyFixtures>({
-  loginPage: async ({ page }, use) =>
-    use(new LoginPage(page)),
+  loginPage: async ({ page }, use) => {
+    await use(new LoginPage(page));
+  },
 
-  productsPage: async ({ page }, use) =>
-    use(new ProductsPage(page)),
+  productsPage: async ({ page }, use) => {
+    await use(new ProductsPage(page));
+  },
 
-  cartPage: async ({ page }, use) =>
-    use(new CartPage(page)),
+  cartPage: async ({ page }, use) => {
+    await use(new CartPage(page));
+  },
 });
 
 export { expect } from '@playwright/test';

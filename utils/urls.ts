@@ -5,9 +5,6 @@ export const parameterizedPage = (query = '') =>
 export const practicePage = () =>
   `/testing/parallel-runs/lab?a=${process.env.PARALLEL_ASSIGNMENT_TOKEN}`;
 
-export const shopPage = () =>
-  `/testing/cross-browser/shop?a=${process.env.SHOP_ASSIGNMENT_TOKEN}`;
-
 export const frameworkLoginPage = () =>
   `${env.baseUrl}/testing/framework-setup/login?a=${env.assignmentToken}`;
 
@@ -17,3 +14,6 @@ export const signinPage = () =>
 
 export const signupPage = () =>
   `${env.baseUrl}/testing/ui-automation/signup?a=${env.uiAssignmentToken}`;
+
+export const shopPage = () =>
+  `${env.baseUrl}/testing/page-objects/shop?a=${env.shopAssignmentToken}`;

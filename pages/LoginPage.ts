@@ -1,17 +1,25 @@
 
-import type { Page } from '@playwright/test';
+import type { Page, Locator } from '@playwright/test';
 import { shopPage } from '../utils/urls';
 
 export class LoginPage {
-  constructor(private page: Page) {}
+  private readonly email: Locator;
+  private readonly password: Locator;
+  private readonly signInButton: Locator;
+
+  constructor(private readonly page: Page) {
+    this.email = page.getByTestId('shop-email');
+    this.password = page.getByTestId('shop-password');
+    this.signInButton = page.getByTestId('shop-signin');
+  }
 
   async open() {
     await this.page.goto(shopPage());
   }
 
   async signIn(email: string, password: string) {
-    await this.page.getByTestId('shop-email').fill(email);
-    await this.page.getByTestId('shop-password').fill(password);
-    await this.page.getByTestId('shop-signin').click();
+    await this.email.fill(email);
+    await this.password.fill(password);
+    await this.signInButton.click();
   }
 }

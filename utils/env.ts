@@ -17,16 +17,16 @@ export const env = {
   },
 
   // Assignment 1 - Framework Setup
+  get assignmentToken() {
+    return required('ASSIGNMENT_TOKEN');
+  },
+
   get email() {
     return required('DEMO_EMAIL');
   },
 
   get password() {
     return required('DEMO_PASSWORD');
-  },
-
-  get assignmentToken() {
-    return required('ASSIGNMENT_TOKEN');
   },
 
   // Assignment 2 - UI Automation
@@ -53,5 +53,18 @@ export const env = {
   get uiSignupPassword() {
     return required('UI_SIGNUP_PASSWORD');
   },
+
+  // Assignment 3 - Page Objects and Fixtures
+  get shopAssignmentToken() {
+    return required('SHOP_ASSIGNMENT_TOKEN');
+  },
+
+  get shopEmail() {
+    return required('SHOP_EMAIL');
+  },
+
+  get shopPassword() {
+    return required('SHOP_PASSWORD');
+  }
 
 };
