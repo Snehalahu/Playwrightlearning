@@ -1,8 +1,5 @@
 import { env } from './env';
 
-export const practicePage = () =>
-  `/testing/parallel-runs/lab?a=${process.env.PARALLEL_ASSIGNMENT_TOKEN}`;
-
 export const frameworkLoginPage = () =>
   `${env.baseUrl}/testing/framework-setup/login?a=${env.assignmentToken}`;
 
@@ -20,3 +17,5 @@ export const advancedAnnotationsPage = () =>
 
 export const parameterizedPage = (query = '') =>
   `/testing/parameterize/lab?a=${process.env.PARAMETERIZED_TOKEN}${query}`;
+export const practicePage = () =>
+  `/testing/parallel-runs/lab?a=${process.env.PARALLEL_ASSIGNMENT_TOKEN}`;
