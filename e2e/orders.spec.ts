@@ -1,35 +1,27 @@
+
 import { test, expect } from '@playwright/test';
-import { practicePage } from '../utils/urls';
+import { ParallelRunsPage } from '../pages/ParallelRunsPage';
 
-test('create an order', async ({ page }, testInfo) => {
- const id = `order-${testInfo.testId}`;
+const testCases = [
+  'create an order',
+  'create another order',
+];
 
-  testInfo.annotations.push({
-    type: 'order',
-    description: id,
+for (const title of testCases) {
+  test(title, async ({ page }, testInfo) => {
+
+    const orders = new ParallelRunsPage(page);
+    const id = `order-${testInfo.testId}`;
+
+    testInfo.annotations.push({
+      type: 'order',
+      description: id,
+    });
+
+    await orders.navigate();
+    await orders.createOrder(id);
+
+    await expect(orders.orderResult)
+      .toHaveText(`Order ${id} created`);
   });
-
-  await page.goto(practicePage());
-
-  await page.getByTestId('order-id').fill(id);
-  await page.getByTestId('order-create').click();
-
-  await expect(page.getByTestId('order-result'))
-    .toHaveText(`Order ${id} created`);
-});
-test('create another order', async ({ page }, testInfo) => {
-  const id = `order-${testInfo.testId}`;
-
-  testInfo.annotations.push({
-    type: 'order',
-    description: id,
-  });
-
-  await page.goto(practicePage());
-
-  await page.getByTestId('order-id').fill(id);
-  await page.getByTestId('order-create').click();
-
-  await expect(page.getByTestId('order-result'))
-    .toHaveText(`Order ${id} created`);
-});
+}
