@@ -1,6 +1,6 @@
 
 import { test, expect } from '@playwright/test';
-import { parameterizedPage } from '../utils/urls';
+import { ParameterizedPage } from '../pages/ParameterizedPage';
 import fs from 'fs';
 import path from 'path';
 import { parse } from 'csv-parse/sync';
@@ -24,12 +24,13 @@ const coupons = parse<Coupon>(
 
 for (const { code, expected } of coupons) {
   test(`coupon ${code}`, async ({ page }) => {
-    await page.goto(parameterizedPage());
 
-    await page.getByTestId('coupon-code').fill(code);
-    await page.getByTestId('coupon-apply').click();
+    const couponPage = new ParameterizedPage(page);
 
-    await expect(page.getByTestId('coupon-result'))
+    await couponPage.navigate();
+    await couponPage.applyCoupon(code);
+
+    await expect(couponPage.couponResult)
       .toHaveText(expected);
   });
 }
