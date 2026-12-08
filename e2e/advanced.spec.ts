@@ -1,8 +1,12 @@
 
 import { test, expect } from '@playwright/test';
+import { AdvancedAnnotationsPage } from '../pages/AdvancedAnnotationsPage';
 
-const practicePage = () =>
-  `${process.env.BASE_URL}/testing/annotations-advanced/lab?a=${process.env.NEW_ASSIGNMENTTOKEN}`;
+let advanced: AdvancedAnnotationsPage;
+
+test.beforeEach(async ({ page }) => {
+  advanced = new AdvancedAnnotationsPage(page);
+});
 
 test.describe('Charts', () => {
 
@@ -11,29 +15,30 @@ test.describe('Charts', () => {
     'Charts need Chromium'
   );
 
-  test.beforeEach(async ({ page }) => {
-    await page.goto(practicePage());
+  test.beforeEach(async () => {
+    await advanced.navigate();
   });
 
-  test('revenue chart shows 6 months', async ({ page }) => {
-    await expect(page.getByTestId('chart-bar')).toHaveCount(6);
+  test('revenue chart shows 6 months', async () => {
+    await expect(advanced.chartBars).toHaveCount(6);
   });
 });
 
 test.describe('Settings', () => {
 
-  test.beforeEach(async ({ page, isMobile }) => {
+  test.beforeEach(async ({ isMobile }) => {
     test.fixme(isMobile, 'Settings are not on mobile yet');
-    await page.goto(practicePage());
+
+    await advanced.navigate();
   });
 
-  test('turn on email alerts', async ({ page }) => {
-    await page.getByTestId('setting-email').click();
-    await expect(page.getByTestId('setting-email')).toBeChecked();
+  test('turn on email alerts', async () => {
+    await advanced.enableEmailAlerts();
+
+    await expect(advanced.emailAlerts).toBeChecked();
   });
 });
 
-// 3. Reports: Annotated describe group
 test.describe('Reports', {
   annotation: {
     type: 'category',
@@ -41,11 +46,10 @@ test.describe('Reports', {
   },
 }, () => {
 
-  test.beforeEach(async ({ page }) => {
-    await page.goto(practicePage());
+  test.beforeEach(async () => {
+    await advanced.navigate();
   });
 
-  // 4. Test with multiple annotations and hidden annotation
   test('daily summary @fast', {
     annotation: [
       {
@@ -57,27 +61,27 @@ test.describe('Reports', {
         description: 'reports team',
       },
     ],
-  }, async ({ page }) => {
+  }, async () => {
 
     test.info().annotations.push({
       type: '_runId',
       description: String(Date.now()),
     });
 
-    await expect(page.getByTestId('report-daily')).toBeVisible();
+    await expect(advanced.dailyReport).toBeVisible();
   });
 
-  test('full year report @slow', async ({ page }) => {
-    await expect(page.getByTestId('report-year')).toBeVisible();
+  test('full year report @slow', async () => {
+    await expect(advanced.yearlyReport).toBeVisible();
   });
 
-  test.skip('export to PDF', async ({ page }) => {
-    await page.getByTestId('report-export').click();
+  test.skip('export to PDF', async () => {
+    await advanced.exportReport();
   });
 });
 
-
 test('Open advanced annotations practice page', async ({ page }) => {
-  await page.goto(practicePage());
+  await advanced.navigate();
+
   await expect(page).toHaveURL(/annotations-advanced\/lab/);
 });
