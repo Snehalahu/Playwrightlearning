@@ -1,13 +1,15 @@
+
 import type { Page, Locator } from '@playwright/test';
 import { signupPage } from '../utils/urls';
 
 export class SignupPage {
-  readonly name: Locator;
-  readonly email: Locator;
-  readonly password: Locator;
-  readonly confirmPassword: Locator;
-  readonly terms: Locator;
-  readonly submitButton: Locator;
+  private readonly name: Locator;
+  private readonly email: Locator;
+  private readonly password: Locator;
+  private readonly confirmPassword: Locator;
+  private readonly terms: Locator;
+  private readonly submitButton: Locator;
+
   readonly nameError: Locator;
   readonly emailError: Locator;
   readonly passwordError: Locator;
@@ -15,22 +17,44 @@ export class SignupPage {
   readonly termsError: Locator;
   readonly successMessage: Locator;
 
-  constructor(private page: Page) {
-    this.name = this.page.getByTestId('signup-name');
-    this.email = this.page.getByTestId('signup-email');
-    this.password = this.page.getByTestId('signup-password');
-    this.confirmPassword = this.page.getByTestId('signup-confirm');
-    this.terms = this.page.getByTestId('signup-terms');
-    this.submitButton = this.page.getByTestId('signup-submit');
-    this.nameError = this.page.getByTestId('signup-error-name');
-    this.emailError = this.page.getByTestId('signup-error-email');
-    this.passwordError = this.page.getByTestId('signup-error-password');
-    this.confirmError = this.page.getByTestId('signup-error-confirm');
-    this.termsError = this.page.getByTestId('signup-error-terms');
-    this.successMessage = this.page.getByTestId('signup-success');
+  constructor(private readonly page: Page) {
+    this.name = page.getByTestId('signup-name');
+    this.email = page.getByTestId('signup-email');
+    this.password = page.getByTestId('signup-password');
+    this.confirmPassword = page.getByTestId('signup-confirm');
+    this.terms = page.getByTestId('signup-terms');
+    this.submitButton = page.getByTestId('signup-submit');
+
+    this.nameError = page.getByTestId('signup-error-name');
+    this.emailError = page.getByTestId('signup-error-email');
+    this.passwordError = page.getByTestId('signup-error-password');
+    this.confirmError = page.getByTestId('signup-error-confirm');
+    this.termsError = page.getByTestId('signup-error-terms');
+    this.successMessage = page.getByTestId('signup-success');
   }
 
- async navigate() {
+  async navigate() {
     await this.page.goto(signupPage());
+  }
+
+  async fillDetails(
+    name: string,
+    email: string,
+    password: string,
+    confirmPassword: string
+  ) {
+    await this.name.fill(name);
+    await this.email.fill(email);
+    await this.password.fill(password);
+    await this.confirmPassword.fill(confirmPassword);
+  }
+
+  async acceptTerms() {
+    await this.terms.check();
+  }
+
+  async submit() {
+    await this.submitButton.click();
+  }
 }
-}
+

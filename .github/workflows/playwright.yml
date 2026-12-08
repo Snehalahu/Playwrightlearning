@@ -12,11 +12,6 @@ jobs:
   test:
     runs-on: ubuntu-latest
 
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [1, 2]
-
     env:
       BASE_URL: ${{ secrets.BASE_URL }}
       DEMO_EMAIL: ${{ secrets.DEMO_EMAIL }}
@@ -27,6 +22,12 @@ jobs:
       PARALLEL_ASSIGNMENT_TOKEN: ${{ secrets.PARALLEL_ASSIGNMENT_TOKEN }}
       FIXTURE_ASSIGNMENT_TOKEN: ${{ secrets.FIXTURE_ASSIGNMENT_TOKEN }}
       PARAMETERIZED_TOKEN: ${{ secrets.PARAMETERIZED_TOKEN }}
+      UI_ASSIGNMENT_TOKEN: ${{ secrets.UI_ASSIGNMENT_TOKEN }}
+      UI_LOGIN_EMAIL: ${{ secrets.UI_LOGIN_EMAIL }}
+      UI_LOGIN_PASSWORD: ${{ secrets.UI_LOGIN_PASSWORD }}
+      UI_SIGNUP_NAME: ${{ secrets.UI_SIGNUP_NAME }}
+      UI_SIGNUP_EMAIL: ${{ secrets.UI_SIGNUP_EMAIL }}
+      UI_SIGNUP_PASSWORD: ${{ secrets.UI_SIGNUP_PASSWORD }}
 
     steps:
       - uses: actions/checkout@v6
@@ -43,31 +44,44 @@ jobs:
         run: npx playwright install chromium --with-deps
 
       - name: Run Framework Setup Tests
-        if: matrix.shard == 1
         run: npx playwright test envtests.spec.ts
 
       - name: Upload Framework Setup Report
-        if: ${{ !cancelled() && matrix.shard == 1 }}
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v5
         with:
           name: framework-setup-report
           path: playwright-report/
-          retention-days: 30
 
-      - name: Run Parameterized and Parallel Tests
+      - name: Run UI Automation Tests
         if: ${{ !cancelled() }}
-        run: >
-          npx playwright test
-          greet.spec.ts
-          chat.spec.ts
-          coupons.spec.ts
-          orders.spec.ts
-          reports.spec.ts
-          --shard=${{ matrix.shard }}/2
+        run: npx playwright test Signin.spec.ts Signup.spec.ts
 
-      - uses: actions/upload-artifact@v5
+      - name: Upload UI Automation Report
         if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v5
         with:
-          name: playwright-report-${{ matrix.shard }}
+          name: ui-automation-report
           path: playwright-report/
-          retention-days: 30
+
+      - name: Run Parameterized Tests
+        if: ${{ !cancelled() }}
+        run: npx playwright test greet.spec.ts chat.spec.ts coupons.spec.ts
+
+      - name: Upload Parameterized Report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v5
+        with:
+          name: parameterized-report
+          path: playwright-report/
+
+      - name: Run Parallel Tests
+        if: ${{ !cancelled() }}
+        run: npx playwright test orders.spec.ts reports.spec.ts
+
+      - name: Upload Parallel Report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v5
+        with:
+          name: parallel-report
+          path: playwright-report/

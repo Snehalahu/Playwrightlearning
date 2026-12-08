@@ -1,34 +1,51 @@
 
-import { Page, Locator } from '@playwright/test';
+import type { Page, Locator } from '@playwright/test';
 import { signinPage } from '../utils/urls';
+
 export class SigninPage {
 
-    private page: Page;
+  private readonly email: Locator;
+  private readonly password: Locator;
+  private readonly togglePassword: Locator;
+  private readonly rememberMe: Locator;
+  private readonly submitButton: Locator;
 
-    email: Locator;
-    password: Locator;
-    togglePassword: Locator;
-    rememberMe: Locator;
-    submitButton: Locator;
-    successMessage: Locator;
-    errorMessage: Locator;
+  readonly successMessage: Locator;
+  readonly errorMessage: Locator;
+  readonly emailError: Locator;
+  readonly passwordError: Locator;
 
-    constructor(page: Page) {
+  constructor(private readonly page: Page) {
+    this.email = page.getByTestId('login-email');
+    this.password = page.getByTestId('login-password');
+    this.togglePassword = page.getByTestId('login-toggle-password');
+    this.rememberMe = page.getByTestId('login-remember');
+    this.submitButton = page.getByTestId('login-submit');
 
-        this.page = page;
+    this.successMessage = page.getByTestId('login-success');
+    this.errorMessage = page.getByTestId('login-error');
+    this.emailError = page.getByTestId('login-error-email');
+    this.passwordError = page.getByTestId('login-error-password');
+  }
 
-        this.email = this.page.getByTestId('login-email');
-        this.password = this.page.getByTestId('login-password');
-        this.togglePassword = this.page.getByTestId('login-toggle-password');
-        this.rememberMe = this.page.getByTestId('login-remember');
-        this.submitButton = this.page.getByTestId('login-submit');
-        this.successMessage = this.page.getByTestId('login-success');
-        this.errorMessage = this.page.getByTestId('login-error');
+  async navigate() {
+    await this.page.goto(signinPage());
+  }
 
-    }
+  async fillCredentials(email: string, password: string) {
+    await this.email.fill(email);
+    await this.password.fill(password);
+  }
 
-    async navigate() {
-        await this.page.goto(signinPage());
-    }
+  async showPassword() {
+    await this.togglePassword.click();
+  }
+
+  async enableRememberMe() {
+    await this.rememberMe.check();
+  }
+
+  async submit() {
+    await this.submitButton.click();
+  }
 }
-

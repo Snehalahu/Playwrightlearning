@@ -1,36 +1,44 @@
 
 import { test, expect } from '@playwright/test';
 import { SigninPage } from '../pages/SigninPage';
+import { env } from '../utils/env';
 
-test('Valid login', async ({ page }) => {
+test.describe('Sign In', () => {
+  let signin: SigninPage;
 
-    const signin = new SigninPage(page);
-
+  test.beforeEach(async ({ page }) => {
+    signin = new SigninPage(page);
     await signin.navigate();
+  });
 
-    await signin.email.fill('demo@thedappled.com');
-    await signin.password.fill('Test@1234');
+  test('Empty form shows both field errors', async () => {
+    await signin.submit();
 
-    await signin.togglePassword.click();
-    await signin.rememberMe.check();
+    await expect(signin.emailError).toBeVisible();
+    await expect(signin.passwordError).toBeVisible();
+  });
 
-    await signin.submitButton.click();
+  test('Wrong password shows the error banner', async () => {
+    await signin.fillCredentials(
+      env.uiLoginEmail,
+      `${env.uiLoginPassword}-invalid`
+    );
 
-    await expect(signin.successMessage).toBeVisible();
-
-});
-
-test('Invalid login', async ({ page }) => {
-
-    const signin = new SigninPage(page);
-
-    await signin.navigate();
-
-    await signin.email.fill('demo@thedappled.com');
-    await signin.password.fill('Test@1235');
-
-    await signin.submitButton.click();
+    await signin.submit();
 
     await expect(signin.errorMessage).toBeVisible();
+  });
 
+  test('Valid credentials show the welcome message', async () => {
+    await signin.fillCredentials(
+      env.uiLoginEmail,
+      env.uiLoginPassword
+    );
+
+    await signin.showPassword();
+    await signin.enableRememberMe();
+    await signin.submit();
+
+    await expect(signin.successMessage).toBeVisible();
+  });
 });

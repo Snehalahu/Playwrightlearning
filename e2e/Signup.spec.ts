@@ -1,41 +1,51 @@
+
 import { test, expect } from '@playwright/test';
 import { SignupPage } from '../pages/SignupPage';
+import { env } from '../utils/env';
 
-test.describe("first test block ", ()=>{
-    test('Empty form shows all five field errors', async ({ page }) => {
-        const signup = new SignupPage(page);
-        await signup.navigate();
-        await signup.submitButton.click();
-        await expect(signup.nameError).toBeVisible();
-        await expect(signup.emailError).toBeVisible();
-        await expect(signup.passwordError).toBeVisible();
-        await expect(signup.confirmError).toBeVisible();
-        await expect(signup.termsError).toBeVisible();
+test.describe('Sign Up', () => {
+  let signup: SignupPage;
 
-    });
-
-    test("Mismatched passwords show an error",async({page})=>{
-    const signup = new SignupPage(page);
+  test.beforeEach(async ({ page }) => {
+    signup = new SignupPage(page);
     await signup.navigate();
-    await signup.name.fill('Sneha');
-    await signup.email.fill('sneha@gmail.com');
-    await signup.password.fill('Test@1234');
-    await signup.confirmPassword.fill('Test@123245');
-    await signup.terms.check();
-    await signup.submitButton.click();
+  });
+
+  test('Empty form shows all five field errors', async () => {
+    await signup.submit();
+
+    await expect(signup.nameError).toBeVisible();
+    await expect(signup.emailError).toBeVisible();
+    await expect(signup.passwordError).toBeVisible();
     await expect(signup.confirmError).toBeVisible();
+    await expect(signup.termsError).toBeVisible();
+  });
 
-}); 
-test("Valid details + terms show the success message",async({page})=>{
-    const signup = new SignupPage(page);
-    await signup.navigate();
-    await signup.name.fill('Sneha');
-    await signup.email.fill('sneha@gmail.com');
-    await signup.password.fill('Test@1235');
-    await signup.confirmPassword.fill('Test@1235');
-    await signup.terms.check();
-    await signup.submitButton.click();
+  test('Mismatched passwords show an error', async () => {
+    await signup.fillDetails(
+      env.uiSignupName,
+      env.uiSignupEmail,
+      env.uiSignupPassword,
+      `${env.uiSignupPassword}-invalid`
+    );
+
+    await signup.acceptTerms();
+    await signup.submit();
+
+    await expect(signup.confirmError).toBeVisible();
+  });
+
+  test('Valid details + terms show the success message', async () => {
+    await signup.fillDetails(
+      env.uiSignupName,
+      env.uiSignupEmail,
+      env.uiSignupPassword,
+      env.uiSignupPassword
+    );
+
+    await signup.acceptTerms();
+    await signup.submit();
+
     await expect(signup.successMessage).toBeVisible();
-
-}); 
- })
+  });
+});
