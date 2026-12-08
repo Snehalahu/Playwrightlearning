@@ -1,18 +1,23 @@
+
 import { test, expect } from '@playwright/test';
-import { practicePage } from '../utils/urls';
+import { ParallelRunsPage } from '../pages/ParallelRunsPage';
 
 test.describe('Parallel reports', () => {
+
   test.describe.configure({ mode: 'parallel' });
 
   for (const name of ['daily', 'weekly', 'monthly', 'yearly']) {
+
     test(`${name} report`, async ({ page }) => {
-      await page.goto(practicePage());
 
-      await page.getByTestId(`report-${name}-generate`).click();
+      const reports = new ParallelRunsPage(page);
 
-      await expect(
-        page.getByTestId(`report-${name}-status`)
-      ).toHaveText('Ready');
+      await reports.navigate();
+      await reports.generateReport(name);
+
+      await expect(reports.reportStatus(name))
+        .toHaveText('Ready');
+
     });
   }
 });

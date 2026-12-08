@@ -41,4 +41,13 @@ export class ParallelRunsPage {
     await this.orderId.fill(id);
     await this.createOrderButton.click();
   }
+  async generateReport(name: string) {
+    await this.page
+      .getByTestId(`report-${name}-generate`)
+      .click();
+}
+
+reportStatus(name: string): Locator {
+  return this.page.getByTestId(`report-${name}-status`);
+}
 }
