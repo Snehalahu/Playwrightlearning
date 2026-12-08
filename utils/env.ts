@@ -70,4 +70,7 @@ export const env = {
   get advancedAssignmentToken() {
   return required('NEW_ASSIGNMENTTOKEN');
   },
+  get annotationsAssignmentToken() {
+  return required('ANNOTATIONS_ASSIGNMENT_TOKEN');
+},
 };

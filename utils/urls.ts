@@ -19,3 +19,5 @@ export const parameterizedPage = (query = '') =>
   `/testing/parameterize/lab?a=${process.env.PARAMETERIZED_TOKEN}${query}`;
 export const practicePage = () =>
   `/testing/parallel-runs/lab?a=${process.env.PARALLEL_ASSIGNMENT_TOKEN}`;
+export const annotationsPage = () =>
+  `${env.baseUrl}/testing/annotations/lab?a=${env.annotationsAssignmentToken}`;
