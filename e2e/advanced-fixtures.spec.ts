@@ -1,15 +1,19 @@
+
 import { test, expect } from '../fixture/advanced';
+import { AdvancedFixturesPage } from '../pages/AdvancedFixturesPage';
 
 test('sign up with the worker account', async ({ page, account }) => {
-  await page.getByTestId('signup-email').fill(account.email);
 
-  await page.getByTestId('signup-submit').click();
+  const shop = new AdvancedFixturesPage(page);
 
-  await expect(page.getByTestId('signed-in-as'))
-    .toHaveText(account.email);
+  await shop.signUp(account.email);
+
+  await expect(shop.signedInAs).toHaveText(account.email);
 });
 
 test('prices use the project currency', async ({ page, currency }) => {
-  await expect(page.getByTestId('store-currency'))
-    .toHaveText(currency);
+
+  const shop = new AdvancedFixturesPage(page);
+
+  await expect(shop.storeCurrency).toHaveText(currency);
 });
