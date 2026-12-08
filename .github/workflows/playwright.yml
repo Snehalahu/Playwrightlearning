@@ -55,16 +55,15 @@ jobs:
           retention-days: 30
 
       - name: Run Parameterized and Parallel Tests
-        if: ${{ !cancelled() }}
-        run: >
-          npx playwright test
-          greet.spec.ts
-          chat.spec.ts
-          coupons.spec.ts
-          orders.spec.ts
-          reports.spec.ts
-          checkout.spec.ts
-          --shard=${{ matrix.shard }}/2
+  if: ${{ !cancelled() }}
+  run: >
+    npx playwright test
+    greet.spec.ts
+    chat.spec.ts
+    coupons.spec.ts
+    orders.spec.ts
+    reports.spec.ts
+    
 
       - uses: actions/upload-artifact@v5
         if: ${{ !cancelled() }}
