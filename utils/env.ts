@@ -65,7 +65,7 @@ export const env = {
 
   get shopPassword() {
     return required('SHOP_PASSWORD');
-  }
+  },
 // Advanced Annotations
   get advancedAssignmentToken() {
   return required('NEW_ASSIGNMENTTOKEN');

@@ -1,6 +1,6 @@
 
 import { test as base } from '@playwright/test';
-import { parameterizedPage } from '../utils/urls';
+import { ParameterizedPage } from '../pages/ParameterizedPage';
 
 export type TestOptions = {
   person: string;
@@ -10,14 +10,15 @@ export const test = base.extend<TestOptions>({
   person: ['John', { option: true }],
 
   page: async ({ page, person }, use, testInfo) => {
+    const chat = new ParameterizedPage(page);
+
     testInfo.annotations.push({
       type: 'person',
       description: person,
     });
 
-    await page.goto(parameterizedPage());
-    await page.getByLabel('User Name').fill(person);
-    await page.getByText('Enter chat room').click();
+    await chat.navigate();
+    await chat.joinChat(person);
 
     await use(page);
   },
