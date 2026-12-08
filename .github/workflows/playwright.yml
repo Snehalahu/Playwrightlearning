@@ -30,6 +30,7 @@ jobs:
       SHOP_ASSIGNMENT_TOKEN: ${{ secrets.SHOP_ASSIGNMENT_TOKEN }}
       SHOP_EMAIL: ${{ secrets.SHOP_EMAIL }}
       SHOP_PASSWORD: ${{ secrets.SHOP_PASSWORD }}
+      ANNOTATIONS_ASSIGNMENT_TOKEN: ${{ secrets.ANNOTATIONS_ASSIGNMENT_TOKEN }}
 
     steps:
       - uses: actions/checkout@v6
@@ -76,6 +77,19 @@ jobs:
         with:
           name: page-objects-report
           path: playwright-report/
+
+      - name: Run Annotations Smoke Tests
+        if: ${{ !cancelled() }}
+        run: npx playwright test practice-page.spec.ts --project=default --grep @smoke
+
+      - name: Upload Annotations Report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v5
+        with:
+          name: annotations-report
+          path: playwright-report/
+          retention-days: 30
+
       - name: Run Parameterized Tests
         if: ${{ !cancelled() }}
         run: npx playwright test greet.spec.ts chat.spec.ts coupons.spec.ts
