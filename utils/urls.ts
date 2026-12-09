@@ -14,8 +14,6 @@ export const shopPage = () =>
   `${env.baseUrl}/testing/page-objects/shop?a=${env.shopAssignmentToken}`;
 export const parameterizedPage = (query = '') =>
   `/testing/parameterize/lab?a=${process.env.PARAMETERIZED_TOKEN}${query}`;
-export const practicePage = () =>
-  `/testing/parallel-runs/lab?a=${process.env.PARALLEL_ASSIGNMENT_TOKEN}`;
 export const annotationsPage = () =>
   `${env.baseUrl}/testing/annotations/lab?a=${env.annotationsAssignmentToken}`;
 export const crossBrowserShopPage = () =>
@@ -24,3 +22,5 @@ export const advancedFixturesPage = (currency: string) =>
   `${env.baseUrl}/testing/fixtures-advanced/lab?a=${env.fixtureAssignmentToken}&currency=${encodeURIComponent(currency)}`;
 export const advancedAnnotationsPage = () =>
   `${env.baseUrl}/testing/annotations-advanced/lab?a=${env.advancedAssignmentToken}`;
+export const practicePage = () =>
+  `${env.baseUrl}/testing/parallel-runs/lab?a=${env.parallelAssignmentToken}`;

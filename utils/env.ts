@@ -89,4 +89,8 @@ get fixtureAssignmentToken() {
 get advancedAssignmentToken() {
   return required('NEW_ASSIGNMENTTOKEN');
 },
+// Parallel Runs
+get parallelAssignmentToken() {
+  return required('PARALLEL_ASSIGNMENT_TOKEN');
+},
 };
