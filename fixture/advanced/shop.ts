@@ -1,4 +1,6 @@
+
 import { test as base } from '@playwright/test';
+import { advancedFixturesPage } from '../../utils/urls';
 
 export type MyOptions = {
   currency: string;
@@ -42,9 +44,7 @@ export const shopTest = base.extend<
       description: currency,
     });
 
-    await page.goto(
-  `/testing/fixtures-advanced/lab?a=${process.env.FIXTURE_ASSIGNMENT_TOKEN}&currency=${currency}`
-);
+    await page.goto(advancedFixturesPage(currency));
 
     await use(page);
   },

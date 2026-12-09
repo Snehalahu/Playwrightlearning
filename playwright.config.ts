@@ -36,6 +36,7 @@ export default defineConfig<MyOptions & TestOptions>({
       testIgnore: [
         '**/chat.spec.ts',
         '**/cross-browser.spec.ts',
+        '**/advanced-fixtures.spec.ts',
       ],
       use: {
         browserName: 'chromium',
@@ -87,6 +88,24 @@ export default defineConfig<MyOptions & TestOptions>({
         ...devices['Desktop Safari'],
       },
     },
+    // Advanced Fixtures
+{
+  name: 'usd',
+  testMatch: '**/advanced-fixtures.spec.ts',
+  use: {
+    browserName: 'chromium',
+    currency: 'USD',
+  },
+},
+
+{
+  name: 'eu',
+  testMatch: '**/advanced-fixtures.spec.ts',
+  use: {
+    browserName: 'chromium',
+    currency: 'EUR',
+  },
+},
 
   ],
 });

@@ -14,12 +14,15 @@ export const authTest = base.extend<
     { scope: 'worker' },
   ],
 
-  account: async ({ workerAccount }, use, testInfo) => {
-    testInfo.annotations.push({
-      type: 'account',
-      description: workerAccount.email,
-    });
+  account: [
+    async ({ workerAccount }, use, testInfo) => {
+      testInfo.annotations.push({
+        type: 'account',
+        description: workerAccount.email,
+      });
 
-    await use(workerAccount);
-  },
+      await use(workerAccount);
+    },
+    { auto: true },
+  ],
 });

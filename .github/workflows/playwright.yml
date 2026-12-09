@@ -19,7 +19,7 @@ jobs:
       ASSIGNMENT_TOKEN: ${{ secrets.ASSIGNMENT_TOKEN }}
       NEW_ASSIGNMENTTOKEN: ${{ secrets.NEW_ASSIGNMENTTOKEN }}
       PARALLEL_ASSIGNMENT_TOKEN: ${{ secrets.PARALLEL_ASSIGNMENT_TOKEN }}
-      FIXTURE_ASSIGNMENT_TOKEN: ${{ secrets.FIXTURE_ASSIGNMENT_TOKEN }}
+
       PARAMETERIZED_TOKEN: ${{ secrets.PARAMETERIZED_TOKEN }}
       UI_ASSIGNMENT_TOKEN: ${{ secrets.UI_ASSIGNMENT_TOKEN }}
       UI_LOGIN_EMAIL: ${{ secrets.UI_LOGIN_EMAIL }}
@@ -34,6 +34,7 @@ jobs:
       CROSS_BROWSER_ASSIGNMENT_TOKEN: ${{ secrets.CROSS_BROWSER_ASSIGNMENT_TOKEN }}
       CROSS_BROWSER_EMAIL: ${{ secrets.CROSS_BROWSER_EMAIL }}
       CROSS_BROWSER_PASSWORD: ${{ secrets.CROSS_BROWSER_PASSWORD }}
+      FIXTURE_ASSIGNMENT_TOKEN: ${{ secrets.FIXTURE_ASSIGNMENT_TOKEN }}
 
     steps:
       - uses: actions/checkout@v6
@@ -102,6 +103,17 @@ jobs:
         uses: actions/upload-artifact@v5
         with:
           name: cross-browser-report
+          path: playwright-report/
+
+      - name: Run Advanced Fixtures Tests
+        if: ${{ !cancelled() }}
+        run: npx playwright test advanced-fixtures.spec.ts --project=usd --project=eu --workers=2
+
+      - name: Upload Advanced Fixtures Report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v5
+        with:
+          name: advanced-fixtures-report
           path: playwright-report/
 
       - name: Run Parameterized Tests

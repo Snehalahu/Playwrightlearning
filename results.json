@@ -4,7 +4,8 @@
       "C:\\Program Files\\nodejs\\node.exe",
       "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\node_modules\\@playwright\\test\\cli.js",
       "test",
-      "practice-page.spec.ts",
+      "advanced-fixtures.spec.ts",
+      "--workers=2",
       "--reporter=json"
     ],
     "configFile": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\playwright.config.ts",
@@ -34,7 +35,9 @@
         "name": "default",
         "testDir": "C:/Users/Admin/Documents/PlaywrightInstallation/e2e",
         "testIgnore": [
-          "**/chat.spec.ts"
+          "**/chat.spec.ts",
+          "**/cross-browser.spec.ts",
+          "**/advanced-fixtures.spec.ts"
         ],
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"
@@ -80,12 +83,77 @@
         "metadata": {
           "actualWorkers": 2
         },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/Admin/Documents/PlaywrightInstallation/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/cross-browser.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Users/Admin/Documents/PlaywrightInstallation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "C:/Users/Admin/Documents/PlaywrightInstallation/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/cross-browser.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Users/Admin/Documents/PlaywrightInstallation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
         "id": "webkit",
         "name": "webkit",
         "testDir": "C:/Users/Admin/Documents/PlaywrightInstallation/e2e",
         "testIgnore": [],
         "testMatch": [
+          "**/cross-browser.spec.ts",
           "**/practice-page.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Users/Admin/Documents/PlaywrightInstallation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "usd",
+        "name": "usd",
+        "testDir": "C:/Users/Admin/Documents/PlaywrightInstallation/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/advanced-fixtures.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Users/Admin/Documents/PlaywrightInstallation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "eu",
+        "name": "eu",
+        "testDir": "C:/Users/Admin/Documents/PlaywrightInstallation/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/advanced-fixtures.spec.ts"
         ],
         "timeout": 60000
       }
@@ -103,7 +171,11 @@
         "name": "default",
         "testDir": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e",
         "snapshotDir": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e",
-        "testIgnore": "**/chat.spec.ts",
+        "testIgnore": [
+          "**/chat.spec.ts",
+          "**/cross-browser.spec.ts",
+          "**/advanced-fixtures.spec.ts"
+        ],
         "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
         "timeout": 60000,
         "use": {
@@ -175,11 +247,88 @@
         "metadata": {
           "actualWorkers": 2
         },
+        "name": "chromium",
+        "testDir": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e",
+        "snapshotDir": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/cross-browser.spec.ts",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "https://thedappled.com",
+          "trace": "on-first-retry",
+          "headless": true,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "name": "firefox",
+        "testDir": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e",
+        "snapshotDir": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/cross-browser.spec.ts",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "https://thedappled.com",
+          "trace": "on-first-retry",
+          "headless": true,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:159.0) Gecko/20100101 Firefox/159.0",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "firefox"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "firefox"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
         "name": "webkit",
         "testDir": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e",
         "snapshotDir": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e",
         "testIgnore": [],
-        "testMatch": "**/practice-page.spec.ts",
+        "testMatch": [
+          "**/cross-browser.spec.ts",
+          "**/practice-page.spec.ts"
+        ],
         "timeout": 60000,
         "use": {
           "baseURL": "https://thedappled.com",
@@ -202,6 +351,58 @@
         "dependencies": [],
         "ignoreSnapshots": false,
         "__projectId": "webkit"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "name": "usd",
+        "testDir": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e",
+        "snapshotDir": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/advanced-fixtures.spec.ts",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "https://thedappled.com",
+          "trace": "on-first-retry",
+          "headless": true,
+          "browserName": "chromium",
+          "currency": "USD"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "usd"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "name": "eu",
+        "testDir": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e",
+        "snapshotDir": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/advanced-fixtures.spec.ts",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "https://thedappled.com",
+          "trace": "on-first-retry",
+          "headless": true,
+          "browserName": "chromium",
+          "currency": "EUR"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "eu"
       }
     ],
     "quiet": false,
@@ -224,503 +425,246 @@
   },
   "suites": [
     {
-      "title": "practice-page.spec.ts",
-      "file": "practice-page.spec.ts",
+      "title": "advanced-fixtures.spec.ts",
+      "file": "advanced-fixtures.spec.ts",
       "column": 0,
       "line": 0,
-      "specs": [],
-      "suites": [
+      "specs": [
         {
-          "title": "annotations practice page",
-          "file": "practice-page.spec.ts",
-          "line": 5,
-          "column": 6,
-          "specs": [
+          "title": "sign up with the worker account",
+          "ok": true,
+          "tags": [],
+          "tests": [
             {
-              "title": "SAVE10 takes 10% off",
-              "ok": true,
-              "tags": [
-                "practice",
-                "smoke"
-              ],
-              "tests": [
+              "timeout": 60000,
+              "annotations": [
                 {
-                  "timeout": 60000,
+                  "type": "account",
+                  "description": "worker-0@lab.test"
+                },
+                {
+                  "type": "currency",
+                  "description": "USD"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "usd",
+              "projectName": "usd",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8152,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "Worker setup started\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T00:12:09.619Z",
                   "annotations": [
                     {
-                      "type": "issue",
-                      "description": "SAVE10 gives 20% off",
-                      "location": {
-                        "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\practice-page.spec.ts",
-                        "line": 16,
-                        "column": 3
-                      }
+                      "type": "account",
+                      "description": "worker-0@lab.test"
                     },
                     {
-                      "type": "fail",
-                      "location": {
-                        "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\practice-page.spec.ts",
-                        "line": 24,
-                        "column": 10
-                      }
+                      "type": "currency",
+                      "description": "USD"
                     }
                   ],
-                  "expectedStatus": "failed",
-                  "projectId": "default",
-                  "projectName": "default",
-                  "results": [
+                  "attachments": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "failed",
-                      "duration": 11263,
-                      "error": {
-                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('order-total')\nExpected: \u001b[32m\"$\u001b[7m72\u001b[27m.00\"\u001b[39m\nReceived: \u001b[31m\"$\u001b[7m64\u001b[27m.00\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" getByTestId('order-total') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('order-total')\u001b[22m\n\u001b[2m    14 × locator resolved to <dd data-testid=\"order-total\">$64.00</dd>\u001b[22m\n\u001b[2m       - unexpected value \"$64.00\"\u001b[22m\n",
-                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('order-total')\nExpected: \u001b[32m\"$\u001b[7m72\u001b[27m.00\"\u001b[39m\nReceived: \u001b[31m\"$\u001b[7m64\u001b[27m.00\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" getByTestId('order-total') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('order-total')\u001b[22m\n\u001b[2m    14 × locator resolved to <dd data-testid=\"order-total\">$64.00</dd>\u001b[22m\n\u001b[2m       - unexpected value \"$64.00\"\u001b[22m\n\n    at C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\practice-page.spec.ts:29:8",
-                        "location": {
-                          "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\practice-page.spec.ts",
-                          "column": 8,
-                          "line": 29
-                        },
-                        "snippet": " \u001b[90m 27 |\u001b[39m\n \u001b[90m 28 |\u001b[39m     \u001b[36mawait\u001b[39m expect(annotations\u001b[33m.\u001b[39morderTotal)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 29 |\u001b[39m       \u001b[33m.\u001b[39mtoHaveText(\u001b[32m'$72.00'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 30 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 31 |\u001b[39m\n \u001b[90m 32 |\u001b[39m   test(\u001b[32m'export CSV'\u001b[39m\u001b[33m,\u001b[39m {"
-                      },
-                      "errors": [
-                        {
-                          "location": {
-                            "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\practice-page.spec.ts",
-                            "column": 8,
-                            "line": 29
-                          },
-                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('order-total')\nExpected: \u001b[32m\"$\u001b[7m72\u001b[27m.00\"\u001b[39m\nReceived: \u001b[31m\"$\u001b[7m64\u001b[27m.00\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" getByTestId('order-total') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('order-total')\u001b[22m\n\u001b[2m    14 × locator resolved to <dd data-testid=\"order-total\">$64.00</dd>\u001b[22m\n\u001b[2m       - unexpected value \"$64.00\"\u001b[22m\n\n\n  27 |\n  28 |     await expect(annotations.orderTotal)\n> 29 |       .toHaveText('$72.00');\n     |        ^\n  30 |   });\n  31 |\n  32 |   test('export CSV', {\n    at C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\practice-page.spec.ts:29:8"
-                        }
-                      ],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-08T23:42:32.478Z",
-                      "annotations": [
-                        {
-                          "type": "issue",
-                          "description": "SAVE10 gives 20% off",
-                          "location": {
-                            "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\practice-page.spec.ts",
-                            "line": 16,
-                            "column": 3
-                          }
-                        },
-                        {
-                          "type": "fail",
-                          "location": {
-                            "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\practice-page.spec.ts",
-                            "line": 24,
-                            "column": 10
-                          }
-                        }
-                      ],
-                      "attachments": [
-                        {
-                          "name": "error-context",
-                          "contentType": "text/markdown",
-                          "path": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\test-results\\practice-page-annotations-practice-page-SAVE10-takes-10-off-default\\error-context.md"
-                        }
-                      ],
-                      "errorLocation": {
-                        "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\practice-page.spec.ts",
-                        "column": 8,
-                        "line": 29
-                      }
+                      "name": "console",
+                      "contentType": "text/plain",
+                      "body": ""
                     }
-                  ],
-                  "status": "expected"
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "account",
+                  "description": "worker-2@lab.test"
                 },
                 {
-                  "timeout": 60000,
+                  "type": "currency",
+                  "description": "EUR"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "eu",
+              "projectName": "eu",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2154,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "Worker setup started\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T00:12:17.237Z",
                   "annotations": [
                     {
-                      "type": "issue",
-                      "description": "SAVE10 gives 20% off",
-                      "location": {
-                        "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\practice-page.spec.ts",
-                        "line": 16,
-                        "column": 3
-                      }
+                      "type": "account",
+                      "description": "worker-2@lab.test"
                     },
                     {
-                      "type": "fail",
-                      "location": {
-                        "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\practice-page.spec.ts",
-                        "line": 24,
-                        "column": 10
-                      }
+                      "type": "currency",
+                      "description": "EUR"
                     }
                   ],
-                  "expectedStatus": "failed",
-                  "projectId": "webkit",
-                  "projectName": "webkit",
-                  "results": [
+                  "attachments": [
                     {
-                      "workerIndex": 2,
-                      "parallelIndex": 0,
-                      "status": "failed",
-                      "duration": 7234,
-                      "error": {
-                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('order-total')\nExpected: \u001b[32m\"$\u001b[7m72\u001b[27m.00\"\u001b[39m\nReceived: \u001b[31m\"$\u001b[7m80\u001b[27m.00\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" getByTestId('order-total') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('order-total')\u001b[22m\n\u001b[2m    14 × locator resolved to <dd data-testid=\"order-total\">$80.00</dd>\u001b[22m\n\u001b[2m       - unexpected value \"$80.00\"\u001b[22m\n",
-                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('order-total')\nExpected: \u001b[32m\"$\u001b[7m72\u001b[27m.00\"\u001b[39m\nReceived: \u001b[31m\"$\u001b[7m80\u001b[27m.00\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" getByTestId('order-total') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('order-total')\u001b[22m\n\u001b[2m    14 × locator resolved to <dd data-testid=\"order-total\">$80.00</dd>\u001b[22m\n\u001b[2m       - unexpected value \"$80.00\"\u001b[22m\n\n    at C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\practice-page.spec.ts:29:8",
-                        "location": {
-                          "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\practice-page.spec.ts",
-                          "column": 8,
-                          "line": 29
-                        },
-                        "snippet": " \u001b[90m 27 |\u001b[39m\n \u001b[90m 28 |\u001b[39m     \u001b[36mawait\u001b[39m expect(annotations\u001b[33m.\u001b[39morderTotal)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 29 |\u001b[39m       \u001b[33m.\u001b[39mtoHaveText(\u001b[32m'$72.00'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 30 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 31 |\u001b[39m\n \u001b[90m 32 |\u001b[39m   test(\u001b[32m'export CSV'\u001b[39m\u001b[33m,\u001b[39m {"
-                      },
-                      "errors": [
-                        {
-                          "location": {
-                            "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\practice-page.spec.ts",
-                            "column": 8,
-                            "line": 29
-                          },
-                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('order-total')\nExpected: \u001b[32m\"$\u001b[7m72\u001b[27m.00\"\u001b[39m\nReceived: \u001b[31m\"$\u001b[7m80\u001b[27m.00\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" getByTestId('order-total') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('order-total')\u001b[22m\n\u001b[2m    14 × locator resolved to <dd data-testid=\"order-total\">$80.00</dd>\u001b[22m\n\u001b[2m       - unexpected value \"$80.00\"\u001b[22m\n\n\n  27 |\n  28 |     await expect(annotations.orderTotal)\n> 29 |       .toHaveText('$72.00');\n     |        ^\n  30 |   });\n  31 |\n  32 |   test('export CSV', {\n    at C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\practice-page.spec.ts:29:8"
-                        }
-                      ],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-08T23:42:46.541Z",
-                      "annotations": [
-                        {
-                          "type": "issue",
-                          "description": "SAVE10 gives 20% off",
-                          "location": {
-                            "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\practice-page.spec.ts",
-                            "line": 16,
-                            "column": 3
-                          }
-                        },
-                        {
-                          "type": "fail",
-                          "location": {
-                            "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\practice-page.spec.ts",
-                            "line": 24,
-                            "column": 10
-                          }
-                        }
-                      ],
-                      "attachments": [
-                        {
-                          "name": "error-context",
-                          "contentType": "text/markdown",
-                          "path": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\test-results\\practice-page-annotations-practice-page-SAVE10-takes-10-off-webkit\\error-context.md"
-                        }
-                      ],
-                      "errorLocation": {
-                        "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\practice-page.spec.ts",
-                        "column": 8,
-                        "line": 29
-                      }
+                      "name": "console",
+                      "contentType": "text/plain",
+                      "body": ""
                     }
-                  ],
-                  "status": "expected"
+                  ]
                 }
               ],
-              "id": "193c83a2ded7219b2a9a-85aa6e2d69b4fd7c25a4",
-              "file": "practice-page.spec.ts",
-              "line": 16,
-              "column": 3
-            },
-            {
-              "title": "export CSV",
-              "ok": true,
-              "tags": [
-                "practice",
-                "regression"
-              ],
-              "tests": [
-                {
-                  "timeout": 180000,
-                  "annotations": [
-                    {
-                      "type": "slow",
-                      "location": {
-                        "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\practice-page.spec.ts",
-                        "line": 36,
-                        "column": 10
-                      }
-                    }
-                  ],
-                  "expectedStatus": "passed",
-                  "projectId": "default",
-                  "projectName": "default",
-                  "results": [
-                    {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
-                      "status": "passed",
-                      "duration": 46451,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-08T23:42:32.533Z",
-                      "annotations": [
-                        {
-                          "type": "slow",
-                          "location": {
-                            "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\practice-page.spec.ts",
-                            "line": 36,
-                            "column": 10
-                          }
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                },
-                {
-                  "timeout": 180000,
-                  "annotations": [
-                    {
-                      "type": "slow",
-                      "location": {
-                        "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\practice-page.spec.ts",
-                        "line": 36,
-                        "column": 10
-                      }
-                    }
-                  ],
-                  "expectedStatus": "passed",
-                  "projectId": "webkit",
-                  "projectName": "webkit",
-                  "results": [
-                    {
-                      "workerIndex": 2,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 44522,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-08T23:42:53.901Z",
-                      "annotations": [
-                        {
-                          "type": "slow",
-                          "location": {
-                            "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\practice-page.spec.ts",
-                            "line": 36,
-                            "column": 10
-                          }
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "193c83a2ded7219b2a9a-73c2b03f5e7e34abdf17",
-              "file": "practice-page.spec.ts",
-              "line": 32,
-              "column": 3
-            },
-            {
-              "title": "dark-mode export",
-              "ok": true,
-              "tags": [
-                "practice",
-                "regression"
-              ],
-              "tests": [
-                {
-                  "timeout": 60000,
-                  "annotations": [
-                    {
-                      "type": "fixme",
-                      "location": {
-                        "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\practice-page.spec.ts",
-                        "line": 44,
-                        "column": 8
-                      }
-                    }
-                  ],
-                  "expectedStatus": "skipped",
-                  "projectId": "default",
-                  "projectName": "default",
-                  "results": [
-                    {
-                      "workerIndex": -1,
-                      "parallelIndex": -1,
-                      "status": "skipped",
-                      "duration": 0,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-08T23:42:44.080Z",
-                      "annotations": [
-                        {
-                          "type": "fixme",
-                          "location": {
-                            "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\practice-page.spec.ts",
-                            "line": 44,
-                            "column": 8
-                          }
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "skipped"
-                },
-                {
-                  "timeout": 60000,
-                  "annotations": [
-                    {
-                      "type": "fixme",
-                      "location": {
-                        "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\practice-page.spec.ts",
-                        "line": 44,
-                        "column": 8
-                      }
-                    }
-                  ],
-                  "expectedStatus": "skipped",
-                  "projectId": "webkit",
-                  "projectName": "webkit",
-                  "results": [
-                    {
-                      "workerIndex": -1,
-                      "parallelIndex": -1,
-                      "status": "skipped",
-                      "duration": 0,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-08T23:43:19.320Z",
-                      "annotations": [
-                        {
-                          "type": "fixme",
-                          "location": {
-                            "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\practice-page.spec.ts",
-                            "line": 44,
-                            "column": 8
-                          }
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "skipped"
-                }
-              ],
-              "id": "193c83a2ded7219b2a9a-cc6a7c935845105b6ca7",
-              "file": "practice-page.spec.ts",
-              "line": 44,
-              "column": 8
-            },
-            {
-              "title": "copy link",
-              "ok": true,
-              "tags": [
-                "practice",
-                "smoke"
-              ],
-              "tests": [
-                {
-                  "timeout": 60000,
-                  "annotations": [
-                    {
-                      "type": "browser",
-                      "description": "chromium"
-                    }
-                  ],
-                  "expectedStatus": "passed",
-                  "projectId": "default",
-                  "projectName": "default",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 1658,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-08T23:42:44.082Z",
-                      "annotations": [
-                        {
-                          "type": "browser",
-                          "description": "chromium"
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                },
-                {
-                  "timeout": 60000,
-                  "annotations": [
-                    {
-                      "type": "skip",
-                      "description": "Clipboard is not supported on WebKit",
-                      "location": {
-                        "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\practice-page.spec.ts",
-                        "line": 52,
-                        "column": 10
-                      }
-                    }
-                  ],
-                  "expectedStatus": "skipped",
-                  "projectId": "webkit",
-                  "projectName": "webkit",
-                  "results": [
-                    {
-                      "workerIndex": 3,
-                      "parallelIndex": 1,
-                      "status": "skipped",
-                      "duration": 1708,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-08T23:43:20.269Z",
-                      "annotations": [
-                        {
-                          "type": "skip",
-                          "description": "Clipboard is not supported on WebKit",
-                          "location": {
-                            "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\practice-page.spec.ts",
-                            "line": 52,
-                            "column": 10
-                          }
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "skipped"
-                }
-              ],
-              "id": "193c83a2ded7219b2a9a-feb51ee9341743e70e4e",
-              "file": "practice-page.spec.ts",
-              "line": 48,
-              "column": 3
+              "status": "expected"
             }
-          ]
+          ],
+          "id": "2c0506fa68506481755c-dddf2a52249a6092b625",
+          "file": "advanced-fixtures.spec.ts",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "title": "prices use the project currency",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "account",
+                  "description": "worker-1@lab.test"
+                },
+                {
+                  "type": "currency",
+                  "description": "USD"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "usd",
+              "projectName": "usd",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 5875,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "Worker setup started\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T00:12:09.645Z",
+                  "annotations": [
+                    {
+                      "type": "account",
+                      "description": "worker-1@lab.test"
+                    },
+                    {
+                      "type": "currency",
+                      "description": "USD"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "console",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "account",
+                  "description": "worker-3@lab.test"
+                },
+                {
+                  "type": "currency",
+                  "description": "EUR"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "eu",
+              "projectName": "eu",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3073,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "Worker setup started\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T00:12:19.901Z",
+                  "annotations": [
+                    {
+                      "type": "account",
+                      "description": "worker-3@lab.test"
+                    },
+                    {
+                      "type": "currency",
+                      "description": "EUR"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "console",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2c0506fa68506481755c-3042ce47c8655e4548bd",
+          "file": "advanced-fixtures.spec.ts",
+          "line": 14,
+          "column": 1
         }
       ]
     }
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-08T23:42:31.155Z",
-    "duration": 67391.531,
-    "expected": 5,
-    "skipped": 3,
+    "startTime": "2026-12-09T00:12:07.728Z",
+    "duration": 15539.015,
+    "expected": 4,
+    "skipped": 0,
     "unexpected": 0,
     "flaky": 0
   }

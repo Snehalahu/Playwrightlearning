@@ -85,4 +85,8 @@ get crossBrowserEmail() {
 get crossBrowserPassword() {
   return required('CROSS_BROWSER_PASSWORD');
 },
+// Advanced Fixtures
+get fixtureAssignmentToken() {
+  return required('FIXTURE_ASSIGNMENT_TOKEN');
+},
 };

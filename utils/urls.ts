@@ -23,3 +23,5 @@ export const annotationsPage = () =>
   `${env.baseUrl}/testing/annotations/lab?a=${env.annotationsAssignmentToken}`;
 export const crossBrowserShopPage = () =>
   `${env.baseUrl}/testing/cross-browser/shop?a=${env.crossBrowserAssignmentToken}`;
+export const advancedFixturesPage = (currency: string) =>
+  `${env.baseUrl}/testing/fixtures-advanced/lab?a=${env.fixtureAssignmentToken}&currency=${encodeURIComponent(currency)}`;
