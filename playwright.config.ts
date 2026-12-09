@@ -37,6 +37,7 @@ export default defineConfig<MyOptions & TestOptions>({
         '**/chat.spec.ts',
         '**/cross-browser.spec.ts',
         '**/advanced-fixtures.spec.ts',
+        '**/advanced.spec.ts',
       ],
       use: {
         browserName: 'chromium',
@@ -60,10 +61,13 @@ export default defineConfig<MyOptions & TestOptions>({
       },
     },
 
-    // Cross-Browser Testing
+    // Cross-Browser Testing + Advanced Annotations
     {
       name: 'chromium',
-      testMatch: '**/cross-browser.spec.ts',
+      testMatch: [
+        '**/cross-browser.spec.ts',
+        '**/advanced.spec.ts',
+      ],
       use: {
         ...devices['Desktop Chrome'],
       },
@@ -71,13 +75,16 @@ export default defineConfig<MyOptions & TestOptions>({
 
     {
       name: 'firefox',
-      testMatch: '**/cross-browser.spec.ts',
+      testMatch: [
+        '**/cross-browser.spec.ts',
+        '**/advanced.spec.ts',
+      ],
       use: {
         ...devices['Desktop Firefox'],
       },
     },
 
-    // Cross-Browser Testing + Annotations
+    // Cross-Browser Testing + Basic Annotations
     {
       name: 'webkit',
       testMatch: [
@@ -88,24 +95,34 @@ export default defineConfig<MyOptions & TestOptions>({
         ...devices['Desktop Safari'],
       },
     },
-    // Advanced Fixtures
-{
-  name: 'usd',
-  testMatch: '**/advanced-fixtures.spec.ts',
-  use: {
-    browserName: 'chromium',
-    currency: 'USD',
-  },
-},
 
-{
-  name: 'eu',
-  testMatch: '**/advanced-fixtures.spec.ts',
-  use: {
-    browserName: 'chromium',
-    currency: 'EUR',
-  },
-},
+    // Advanced Fixtures
+    {
+      name: 'usd',
+      testMatch: '**/advanced-fixtures.spec.ts',
+      use: {
+        browserName: 'chromium',
+        currency: 'USD',
+      },
+    },
+
+    {
+      name: 'eu',
+      testMatch: '**/advanced-fixtures.spec.ts',
+      use: {
+        browserName: 'chromium',
+        currency: 'EUR',
+      },
+    },
+
+    // Advanced Annotations - Mobile
+    {
+      name: 'mobile',
+      testMatch: '**/advanced.spec.ts',
+      use: {
+        ...devices['Pixel 7'],
+      },
+    },
 
   ],
 });

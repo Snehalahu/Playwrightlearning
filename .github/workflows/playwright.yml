@@ -17,7 +17,6 @@ jobs:
       DEMO_EMAIL: ${{ secrets.DEMO_EMAIL }}
       DEMO_PASSWORD: ${{ secrets.DEMO_PASSWORD }}
       ASSIGNMENT_TOKEN: ${{ secrets.ASSIGNMENT_TOKEN }}
-      NEW_ASSIGNMENTTOKEN: ${{ secrets.NEW_ASSIGNMENTTOKEN }}
       PARALLEL_ASSIGNMENT_TOKEN: ${{ secrets.PARALLEL_ASSIGNMENT_TOKEN }}
 
       PARAMETERIZED_TOKEN: ${{ secrets.PARAMETERIZED_TOKEN }}
@@ -35,7 +34,7 @@ jobs:
       CROSS_BROWSER_EMAIL: ${{ secrets.CROSS_BROWSER_EMAIL }}
       CROSS_BROWSER_PASSWORD: ${{ secrets.CROSS_BROWSER_PASSWORD }}
       FIXTURE_ASSIGNMENT_TOKEN: ${{ secrets.FIXTURE_ASSIGNMENT_TOKEN }}
-
+      NEW_ASSIGNMENTTOKEN: ${{ secrets.NEW_ASSIGNMENTTOKEN }}
     steps:
       - uses: actions/checkout@v6
 
@@ -114,6 +113,17 @@ jobs:
         uses: actions/upload-artifact@v5
         with:
           name: advanced-fixtures-report
+          path: playwright-report/
+      
+      - name: Run Advanced Annotations Tests
+        if: ${{ !cancelled() }}
+        run: npx playwright test advanced.spec.ts --grep "@fast|@slow"
+
+      - name: Upload Advanced Annotations Report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v5
+        with:
+          name: advanced-annotations-report
           path: playwright-report/
 
       - name: Run Parameterized Tests

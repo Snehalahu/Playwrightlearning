@@ -12,9 +12,6 @@ export const signupPage = () =>
 
 export const shopPage = () =>
   `${env.baseUrl}/testing/page-objects/shop?a=${env.shopAssignmentToken}`;
-export const advancedAnnotationsPage = () =>
-  `${env.baseUrl}/testing/annotations-advanced/lab?a=${env.advancedAssignmentToken}`;
-
 export const parameterizedPage = (query = '') =>
   `/testing/parameterize/lab?a=${process.env.PARAMETERIZED_TOKEN}${query}`;
 export const practicePage = () =>
@@ -25,3 +22,5 @@ export const crossBrowserShopPage = () =>
   `${env.baseUrl}/testing/cross-browser/shop?a=${env.crossBrowserAssignmentToken}`;
 export const advancedFixturesPage = (currency: string) =>
   `${env.baseUrl}/testing/fixtures-advanced/lab?a=${env.fixtureAssignmentToken}&currency=${encodeURIComponent(currency)}`;
+export const advancedAnnotationsPage = () =>
+  `${env.baseUrl}/testing/annotations-advanced/lab?a=${env.advancedAssignmentToken}`;

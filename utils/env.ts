@@ -66,10 +66,6 @@ export const env = {
   get shopPassword() {
     return required('SHOP_PASSWORD');
   },
-// Advanced Annotations
-  get advancedAssignmentToken() {
-  return required('NEW_ASSIGNMENTTOKEN');
-  },
   get annotationsAssignmentToken() {
   return required('ANNOTATIONS_ASSIGNMENT_TOKEN');
 },
@@ -88,5 +84,9 @@ get crossBrowserPassword() {
 // Advanced Fixtures
 get fixtureAssignmentToken() {
   return required('FIXTURE_ASSIGNMENT_TOKEN');
+},
+// Advanced Annotations
+get advancedAssignmentToken() {
+  return required('NEW_ASSIGNMENTTOKEN');
 },
 };
