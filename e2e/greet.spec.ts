@@ -8,7 +8,6 @@ const people = [
   { name: 'Charlie', expected: 'Hello, Charlie!' },
 ];
 
-// Loop-based parameterization
 for (const { name, expected } of people) {
   test(`greets ${name}`, async ({ page }) => {
     const greeter = new ParameterizedPage(page);
@@ -17,8 +16,6 @@ for (const { name, expected } of people) {
     await expect(greeter.greeting).toHaveText(expected);
   });
 }
-
-// Describe-based parameterization
 for (const { name, expected } of people) {
   test.describe(`greeting ${name}`, () => {
     let greeter: ParameterizedPage;

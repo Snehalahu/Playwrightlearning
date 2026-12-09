@@ -4,15 +4,12 @@ import { parameterizedPage } from '../utils/urls';
 
 export class ParameterizedPage {
 
-  // Greeting locators
   readonly greeting: Locator;
 
-  // Chat locators
   private readonly userName: Locator;
   private readonly enterChat: Locator;
   readonly chatWelcome: Locator;
 
-  // Coupon locators
   private readonly couponCode: Locator;
   private readonly couponApply: Locator;
   readonly couponResult: Locator;

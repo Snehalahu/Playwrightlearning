@@ -11,12 +11,10 @@ function required(name: string): string {
 
 export const env = {
 
-  // Common configuration
   get baseUrl() {
     return required('BASE_URL');
   },
 
-  // Assignment 1 - Framework Setup
   get assignmentToken() {
     return required('ASSIGNMENT_TOKEN');
   },
@@ -29,7 +27,7 @@ export const env = {
     return required('DEMO_PASSWORD');
   },
 
-  // Assignment 2 - UI Automation
+  
   get uiAssignmentToken() {
     return required('UI_ASSIGNMENT_TOKEN');
   },
@@ -54,7 +52,7 @@ export const env = {
     return required('UI_SIGNUP_PASSWORD');
   },
 
-  // Assignment 3 - Page Objects and Fixtures
+  
   get shopAssignmentToken() {
     return required('SHOP_ASSIGNMENT_TOKEN');
   },
@@ -69,7 +67,7 @@ export const env = {
   get annotationsAssignmentToken() {
   return required('ANNOTATIONS_ASSIGNMENT_TOKEN');
 },
-// Cross Browser Testing
+
 get crossBrowserAssignmentToken() {
   return required('CROSS_BROWSER_ASSIGNMENT_TOKEN');
 },
@@ -81,18 +79,19 @@ get crossBrowserEmail() {
 get crossBrowserPassword() {
   return required('CROSS_BROWSER_PASSWORD');
 },
-// Advanced Fixtures
+
 get fixtureAssignmentToken() {
   return required('FIXTURE_ASSIGNMENT_TOKEN');
 },
-// Advanced Annotations
+
 get advancedAssignmentToken() {
   return required('NEW_ASSIGNMENTTOKEN');
 },
-// Parallel Runs
+
 get parallelAssignmentToken() {
   return required('PARALLEL_ASSIGNMENT_TOKEN');
-},// Parameterized Tests
+},
+
 get parameterizedToken() {
   return required('PARAMETERIZED_TOKEN');
 },
