@@ -4,7 +4,9 @@
       "C:\\Program Files\\nodejs\\node.exe",
       "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\node_modules\\@playwright\\test\\cli.js",
       "test",
-      "advanced.spec.ts",
+      "greet.spec.ts",
+      "chat.spec.ts",
+      "coupons.spec.ts",
       "--reporter=json"
     ],
     "configFile": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\playwright.config.ts",
@@ -487,13 +489,13 @@
   },
   "suites": [
     {
-      "title": "advanced.spec.ts",
-      "file": "advanced.spec.ts",
+      "title": "coupons.spec.ts",
+      "file": "coupons.spec.ts",
       "column": 0,
       "line": 0,
       "specs": [
         {
-          "title": "Open advanced annotations practice page",
+          "title": "coupon SAVE10",
           "ok": true,
           "tags": [],
           "tests": [
@@ -501,65 +503,19 @@
               "timeout": 60000,
               "annotations": [],
               "expectedStatus": "passed",
-              "projectId": "chromium",
-              "projectName": "chromium",
+              "projectId": "default",
+              "projectName": "default",
               "results": [
                 {
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1528,
+                  "duration": 8271,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-09T00:24:19.660Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            },
-            {
-              "timeout": 60000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "firefox",
-              "projectName": "firefox",
-              "results": [
-                {
-                  "workerIndex": 3,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 2617,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-09T00:24:32.237Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            },
-            {
-              "timeout": 60000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "mobile",
-              "projectName": "mobile",
-              "results": [
-                {
-                  "workerIndex": 5,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 1349,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-09T00:24:39.236Z",
+                  "startTime": "2026-12-09T18:11:38.703Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -567,21 +523,199 @@
               "status": "expected"
             }
           ],
-          "id": "1e27b6f2dd5d928d283d-2e3b724cea3baab68c7d",
-          "file": "advanced.spec.ts",
-          "line": 83,
-          "column": 1
+          "id": "754bc36b729af055b674-ff16cd857c88dee878bc",
+          "file": "coupons.spec.ts",
+          "line": 26,
+          "column": 3
+        },
+        {
+          "title": "coupon SAVE25",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "default",
+              "projectName": "default",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 6820,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T18:11:38.731Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "754bc36b729af055b674-81d488fce3e59fffb093",
+          "file": "coupons.spec.ts",
+          "line": 26,
+          "column": 3
+        },
+        {
+          "title": "coupon BOGUS",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "default",
+              "projectName": "default",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4164,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T18:11:46.333Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "754bc36b729af055b674-53850124c160cf9e367e",
+          "file": "coupons.spec.ts",
+          "line": 26,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "greet.spec.ts",
+      "file": "greet.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "greets Alice",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "default",
+              "projectName": "default",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1614,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T18:11:47.760Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8d200e5ae96686d05977-95589a9f75c830ceea86",
+          "file": "greet.spec.ts",
+          "line": 13,
+          "column": 3
+        },
+        {
+          "title": "greets Bob",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "default",
+              "projectName": "default",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1607,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T18:11:49.398Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8d200e5ae96686d05977-882b61d539b1fe334d0b",
+          "file": "greet.spec.ts",
+          "line": 13,
+          "column": 3
+        },
+        {
+          "title": "greets Charlie",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "default",
+              "projectName": "default",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1718,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T18:11:50.552Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8d200e5ae96686d05977-36b71c587b0b53564fe0",
+          "file": "greet.spec.ts",
+          "line": 13,
+          "column": 3
         }
       ],
       "suites": [
         {
-          "title": "Charts",
-          "file": "advanced.spec.ts",
-          "line": 11,
-          "column": 6,
+          "title": "greeting Alice",
+          "file": "greet.spec.ts",
+          "line": 23,
+          "column": 8,
           "specs": [
             {
-              "title": "revenue chart shows 6 months",
+              "title": "shows the heading",
               "ok": true,
               "tags": [],
               "tests": [
@@ -589,85 +723,19 @@
                   "timeout": 60000,
                   "annotations": [],
                   "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
+                  "projectId": "default",
+                  "projectName": "default",
                   "results": [
                     {
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 5141,
+                      "duration": 1856,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T00:24:11.981Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                },
-                {
-                  "timeout": 60000,
-                  "annotations": [
-                    {
-                      "type": "skip",
-                      "description": "Charts need Chromium",
-                      "location": {
-                        "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\advanced.spec.ts",
-                        "line": 13,
-                        "column": 8
-                      }
-                    }
-                  ],
-                  "expectedStatus": "skipped",
-                  "projectId": "firefox",
-                  "projectName": "firefox",
-                  "results": [
-                    {
-                      "workerIndex": 2,
-                      "parallelIndex": 1,
-                      "status": "skipped",
-                      "duration": 0,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-09T00:24:21.150Z",
-                      "annotations": [
-                        {
-                          "type": "skip",
-                          "description": "Charts need Chromium",
-                          "location": {
-                            "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\advanced.spec.ts",
-                            "line": 13,
-                            "column": 8
-                          }
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "skipped"
-                },
-                {
-                  "timeout": 60000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "mobile",
-                  "projectName": "mobile",
-                  "results": [
-                    {
-                      "workerIndex": 4,
-                      "parallelIndex": 1,
-                      "status": "passed",
-                      "duration": 1843,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-09T00:24:35.993Z",
+                      "startTime": "2026-12-09T18:11:51.026Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -675,21 +743,21 @@
                   "status": "expected"
                 }
               ],
-              "id": "1e27b6f2dd5d928d283d-4ed2f4ba77bf6ef0b482",
-              "file": "advanced.spec.ts",
-              "line": 22,
-              "column": 3
+              "id": "8d200e5ae96686d05977-b1bd94b1cffed57188e7",
+              "file": "greet.spec.ts",
+              "line": 31,
+              "column": 5
             }
           ]
         },
         {
-          "title": "Settings",
-          "file": "advanced.spec.ts",
-          "line": 27,
-          "column": 6,
+          "title": "greeting Bob",
+          "file": "greet.spec.ts",
+          "line": 23,
+          "column": 8,
           "specs": [
             {
-              "title": "turn on email alerts",
+              "title": "shows the heading",
               "ok": true,
               "tags": [],
               "tests": [
@@ -697,720 +765,169 @@
                   "timeout": 60000,
                   "annotations": [],
                   "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
+                  "projectId": "default",
+                  "projectName": "default",
                   "results": [
                     {
                       "workerIndex": 1,
                       "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 5351,
+                      "duration": 1697,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T00:24:12.133Z",
+                      "startTime": "2026-12-09T18:11:52.302Z",
                       "annotations": [],
                       "attachments": []
                     }
                   ],
                   "status": "expected"
-                },
-                {
-                  "timeout": 60000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "firefox",
-                  "projectName": "firefox",
-                  "results": [
-                    {
-                      "workerIndex": 3,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 8114,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-09T00:24:22.394Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                },
-                {
-                  "timeout": 60000,
-                  "annotations": [
-                    {
-                      "type": "fixme",
-                      "description": "Settings are not on mobile yet",
-                      "location": {
-                        "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\advanced.spec.ts",
-                        "line": 30,
-                        "column": 10
-                      }
-                    }
-                  ],
-                  "expectedStatus": "skipped",
-                  "projectId": "mobile",
-                  "projectName": "mobile",
-                  "results": [
-                    {
-                      "workerIndex": 5,
-                      "parallelIndex": 0,
-                      "status": "skipped",
-                      "duration": 254,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-09T00:24:36.970Z",
-                      "annotations": [
-                        {
-                          "type": "fixme",
-                          "description": "Settings are not on mobile yet",
-                          "location": {
-                            "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\advanced.spec.ts",
-                            "line": 30,
-                            "column": 10
-                          }
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "skipped"
                 }
               ],
-              "id": "1e27b6f2dd5d928d283d-4446a68b156632bb9fb8",
-              "file": "advanced.spec.ts",
-              "line": 35,
-              "column": 3
+              "id": "8d200e5ae96686d05977-098b23ff91a0539e12fb",
+              "file": "greet.spec.ts",
+              "line": 31,
+              "column": 5
             }
           ]
         },
         {
-          "title": "Reports",
-          "file": "advanced.spec.ts",
-          "line": 42,
-          "column": 6,
+          "title": "greeting Charlie",
+          "file": "greet.spec.ts",
+          "line": 23,
+          "column": 8,
           "specs": [
             {
-              "title": "daily summary @fast",
+              "title": "shows the heading",
               "ok": true,
-              "tags": [
-                "fast"
-              ],
+              "tags": [],
               "tests": [
                 {
                   "timeout": 60000,
-                  "annotations": [
-                    {
-                      "type": "category",
-                      "description": "report",
-                      "location": {
-                        "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\advanced.spec.ts",
-                        "line": 42,
-                        "column": 6
-                      }
-                    },
-                    {
-                      "type": "issue",
-                      "description": "https://github.com/you/app/issues/58",
-                      "location": {
-                        "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\advanced.spec.ts",
-                        "line": 53,
-                        "column": 3
-                      }
-                    },
-                    {
-                      "type": "owner",
-                      "description": "reports team",
-                      "location": {
-                        "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\advanced.spec.ts",
-                        "line": 53,
-                        "column": 3
-                      }
-                    },
-                    {
-                      "type": "_runId",
-                      "description": "1796775859582"
-                    }
-                  ],
+                  "annotations": [],
                   "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
+                  "projectId": "default",
+                  "projectName": "default",
                   "results": [
                     {
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1797,
+                      "duration": 1818,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-09T00:24:17.839Z",
-                      "annotations": [
-                        {
-                          "type": "category",
-                          "description": "report",
-                          "location": {
-                            "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\advanced.spec.ts",
-                            "line": 42,
-                            "column": 6
-                          }
-                        },
-                        {
-                          "type": "issue",
-                          "description": "https://github.com/you/app/issues/58",
-                          "location": {
-                            "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\advanced.spec.ts",
-                            "line": 53,
-                            "column": 3
-                          }
-                        },
-                        {
-                          "type": "owner",
-                          "description": "reports team",
-                          "location": {
-                            "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\advanced.spec.ts",
-                            "line": 53,
-                            "column": 3
-                          }
-                        },
-                        {
-                          "type": "_runId",
-                          "description": "1796775859582"
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                },
-                {
-                  "timeout": 60000,
-                  "annotations": [
-                    {
-                      "type": "category",
-                      "description": "report",
-                      "location": {
-                        "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\advanced.spec.ts",
-                        "line": 42,
-                        "column": 6
-                      }
-                    },
-                    {
-                      "type": "issue",
-                      "description": "https://github.com/you/app/issues/58",
-                      "location": {
-                        "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\advanced.spec.ts",
-                        "line": 53,
-                        "column": 3
-                      }
-                    },
-                    {
-                      "type": "owner",
-                      "description": "reports team",
-                      "location": {
-                        "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\advanced.spec.ts",
-                        "line": 53,
-                        "column": 3
-                      }
-                    },
-                    {
-                      "type": "_runId",
-                      "description": "1796775869406"
-                    }
-                  ],
-                  "expectedStatus": "passed",
-                  "projectId": "firefox",
-                  "projectName": "firefox",
-                  "results": [
-                    {
-                      "workerIndex": 2,
-                      "parallelIndex": 1,
-                      "status": "passed",
-                      "duration": 7035,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-09T00:24:21.244Z",
-                      "annotations": [
-                        {
-                          "type": "category",
-                          "description": "report",
-                          "location": {
-                            "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\advanced.spec.ts",
-                            "line": 42,
-                            "column": 6
-                          }
-                        },
-                        {
-                          "type": "issue",
-                          "description": "https://github.com/you/app/issues/58",
-                          "location": {
-                            "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\advanced.spec.ts",
-                            "line": 53,
-                            "column": 3
-                          }
-                        },
-                        {
-                          "type": "owner",
-                          "description": "reports team",
-                          "location": {
-                            "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\advanced.spec.ts",
-                            "line": 53,
-                            "column": 3
-                          }
-                        },
-                        {
-                          "type": "_runId",
-                          "description": "1796775869406"
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                },
-                {
-                  "timeout": 60000,
-                  "annotations": [
-                    {
-                      "type": "category",
-                      "description": "report",
-                      "location": {
-                        "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\advanced.spec.ts",
-                        "line": 42,
-                        "column": 6
-                      }
-                    },
-                    {
-                      "type": "issue",
-                      "description": "https://github.com/you/app/issues/58",
-                      "location": {
-                        "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\advanced.spec.ts",
-                        "line": 53,
-                        "column": 3
-                      }
-                    },
-                    {
-                      "type": "owner",
-                      "description": "reports team",
-                      "location": {
-                        "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\advanced.spec.ts",
-                        "line": 53,
-                        "column": 3
-                      }
-                    },
-                    {
-                      "type": "_runId",
-                      "description": "1796775879148"
-                    }
-                  ],
-                  "expectedStatus": "passed",
-                  "projectId": "mobile",
-                  "projectName": "mobile",
-                  "results": [
-                    {
-                      "workerIndex": 5,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 1764,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-09T00:24:37.446Z",
-                      "annotations": [
-                        {
-                          "type": "category",
-                          "description": "report",
-                          "location": {
-                            "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\advanced.spec.ts",
-                            "line": 42,
-                            "column": 6
-                          }
-                        },
-                        {
-                          "type": "issue",
-                          "description": "https://github.com/you/app/issues/58",
-                          "location": {
-                            "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\advanced.spec.ts",
-                            "line": 53,
-                            "column": 3
-                          }
-                        },
-                        {
-                          "type": "owner",
-                          "description": "reports team",
-                          "location": {
-                            "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\advanced.spec.ts",
-                            "line": 53,
-                            "column": 3
-                          }
-                        },
-                        {
-                          "type": "_runId",
-                          "description": "1796775879148"
-                        }
-                      ],
+                      "startTime": "2026-12-09T18:11:52.914Z",
+                      "annotations": [],
                       "attachments": []
                     }
                   ],
                   "status": "expected"
                 }
               ],
-              "id": "1e27b6f2dd5d928d283d-14de54449c16270e09fd",
-              "file": "advanced.spec.ts",
-              "line": 53,
-              "column": 3
-            },
-            {
-              "title": "full year report @slow",
-              "ok": true,
-              "tags": [
-                "slow"
-              ],
-              "tests": [
-                {
-                  "timeout": 60000,
-                  "annotations": [
-                    {
-                      "type": "category",
-                      "description": "report",
-                      "location": {
-                        "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\advanced.spec.ts",
-                        "line": 42,
-                        "column": 6
-                      }
-                    }
-                  ],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [
-                    {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
-                      "status": "passed",
-                      "duration": 1715,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-09T00:24:17.965Z",
-                      "annotations": [
-                        {
-                          "type": "category",
-                          "description": "report",
-                          "location": {
-                            "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\advanced.spec.ts",
-                            "line": 42,
-                            "column": 6
-                          }
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                },
-                {
-                  "timeout": 60000,
-                  "annotations": [
-                    {
-                      "type": "category",
-                      "description": "report",
-                      "location": {
-                        "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\advanced.spec.ts",
-                        "line": 42,
-                        "column": 6
-                      }
-                    }
-                  ],
-                  "expectedStatus": "passed",
-                  "projectId": "firefox",
-                  "projectName": "firefox",
-                  "results": [
-                    {
-                      "workerIndex": 2,
-                      "parallelIndex": 1,
-                      "status": "passed",
-                      "duration": 2957,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-09T00:24:29.849Z",
-                      "annotations": [
-                        {
-                          "type": "category",
-                          "description": "report",
-                          "location": {
-                            "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\advanced.spec.ts",
-                            "line": 42,
-                            "column": 6
-                          }
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                },
-                {
-                  "timeout": 60000,
-                  "annotations": [
-                    {
-                      "type": "category",
-                      "description": "report",
-                      "location": {
-                        "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\advanced.spec.ts",
-                        "line": 42,
-                        "column": 6
-                      }
-                    }
-                  ],
-                  "expectedStatus": "passed",
-                  "projectId": "mobile",
-                  "projectName": "mobile",
-                  "results": [
-                    {
-                      "workerIndex": 4,
-                      "parallelIndex": 1,
-                      "status": "passed",
-                      "duration": 1599,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-09T00:24:38.096Z",
-                      "annotations": [
-                        {
-                          "type": "category",
-                          "description": "report",
-                          "location": {
-                            "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\advanced.spec.ts",
-                            "line": 42,
-                            "column": 6
-                          }
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "1e27b6f2dd5d928d283d-1e45f161eab9fa0239b5",
-              "file": "advanced.spec.ts",
-              "line": 74,
-              "column": 3
-            },
-            {
-              "title": "export to PDF",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 60000,
-                  "annotations": [
-                    {
-                      "type": "category",
-                      "description": "report",
-                      "location": {
-                        "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\advanced.spec.ts",
-                        "line": 42,
-                        "column": 6
-                      }
-                    },
-                    {
-                      "type": "skip",
-                      "location": {
-                        "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\advanced.spec.ts",
-                        "line": 78,
-                        "column": 8
-                      }
-                    }
-                  ],
-                  "expectedStatus": "skipped",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [
-                    {
-                      "workerIndex": -1,
-                      "parallelIndex": -1,
-                      "status": "skipped",
-                      "duration": 0,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-09T00:24:19.661Z",
-                      "annotations": [
-                        {
-                          "type": "category",
-                          "description": "report",
-                          "location": {
-                            "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\advanced.spec.ts",
-                            "line": 42,
-                            "column": 6
-                          }
-                        },
-                        {
-                          "type": "skip",
-                          "location": {
-                            "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\advanced.spec.ts",
-                            "line": 78,
-                            "column": 8
-                          }
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "skipped"
-                },
-                {
-                  "timeout": 60000,
-                  "annotations": [
-                    {
-                      "type": "category",
-                      "description": "report",
-                      "location": {
-                        "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\advanced.spec.ts",
-                        "line": 42,
-                        "column": 6
-                      }
-                    },
-                    {
-                      "type": "skip",
-                      "location": {
-                        "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\advanced.spec.ts",
-                        "line": 78,
-                        "column": 8
-                      }
-                    }
-                  ],
-                  "expectedStatus": "skipped",
-                  "projectId": "firefox",
-                  "projectName": "firefox",
-                  "results": [
-                    {
-                      "workerIndex": -1,
-                      "parallelIndex": -1,
-                      "status": "skipped",
-                      "duration": 0,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-09T00:24:32.223Z",
-                      "annotations": [
-                        {
-                          "type": "category",
-                          "description": "report",
-                          "location": {
-                            "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\advanced.spec.ts",
-                            "line": 42,
-                            "column": 6
-                          }
-                        },
-                        {
-                          "type": "skip",
-                          "location": {
-                            "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\advanced.spec.ts",
-                            "line": 78,
-                            "column": 8
-                          }
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "skipped"
-                },
-                {
-                  "timeout": 60000,
-                  "annotations": [
-                    {
-                      "type": "category",
-                      "description": "report",
-                      "location": {
-                        "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\advanced.spec.ts",
-                        "line": 42,
-                        "column": 6
-                      }
-                    },
-                    {
-                      "type": "skip",
-                      "location": {
-                        "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\advanced.spec.ts",
-                        "line": 78,
-                        "column": 8
-                      }
-                    }
-                  ],
-                  "expectedStatus": "skipped",
-                  "projectId": "mobile",
-                  "projectName": "mobile",
-                  "results": [
-                    {
-                      "workerIndex": -1,
-                      "parallelIndex": -1,
-                      "status": "skipped",
-                      "duration": 0,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-09T00:24:39.229Z",
-                      "annotations": [
-                        {
-                          "type": "category",
-                          "description": "report",
-                          "location": {
-                            "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\advanced.spec.ts",
-                            "line": 42,
-                            "column": 6
-                          }
-                        },
-                        {
-                          "type": "skip",
-                          "location": {
-                            "file": "C:\\Users\\Admin\\Documents\\PlaywrightInstallation\\e2e\\advanced.spec.ts",
-                            "line": 78,
-                            "column": 8
-                          }
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "skipped"
-                }
-              ],
-              "id": "1e27b6f2dd5d928d283d-3283f682d9673e10a3ad",
-              "file": "advanced.spec.ts",
-              "line": 78,
-              "column": 8
+              "id": "8d200e5ae96686d05977-71ff31e3bc6ea9955dc2",
+              "file": "greet.spec.ts",
+              "line": 31,
+              "column": 5
             }
           ]
+        }
+      ]
+    },
+    {
+      "title": "chat.spec.ts",
+      "file": "chat.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "welcomes the person",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "person",
+                  "description": "Alice"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "alice",
+              "projectName": "alice",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2567,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T18:11:55.606Z",
+                  "annotations": [
+                    {
+                      "type": "person",
+                      "description": "Alice"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "person",
+                  "description": "Bob"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "bob",
+              "projectName": "bob",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2209,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T18:11:56.229Z",
+                  "annotations": [
+                    {
+                      "type": "person",
+                      "description": "Bob"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6dac514d5d837ca37b9e-7a80dcd84657c589dbef",
+          "file": "chat.spec.ts",
+          "line": 5,
+          "column": 1
         }
       ]
     }
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-09T00:24:10.839Z",
-    "duration": 29893.949,
-    "expected": 13,
-    "skipped": 5,
+    "startTime": "2026-12-09T18:11:37.514Z",
+    "duration": 21487.147,
+    "expected": 11,
+    "skipped": 0,
     "unexpected": 0,
     "flaky": 0
   }

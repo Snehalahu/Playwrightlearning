@@ -92,5 +92,9 @@ get advancedAssignmentToken() {
 // Parallel Runs
 get parallelAssignmentToken() {
   return required('PARALLEL_ASSIGNMENT_TOKEN');
+},// Parameterized Tests
+get parameterizedToken() {
+  return required('PARAMETERIZED_TOKEN');
 },
+
 };
