@@ -21,3 +21,5 @@ export const practicePage = () =>
   `/testing/parallel-runs/lab?a=${process.env.PARALLEL_ASSIGNMENT_TOKEN}`;
 export const annotationsPage = () =>
   `${env.baseUrl}/testing/annotations/lab?a=${env.annotationsAssignmentToken}`;
+export const crossBrowserShopPage = () =>
+  `${env.baseUrl}/testing/cross-browser/shop?a=${env.crossBrowserAssignmentToken}`;

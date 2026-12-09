@@ -31,6 +31,9 @@ jobs:
       SHOP_EMAIL: ${{ secrets.SHOP_EMAIL }}
       SHOP_PASSWORD: ${{ secrets.SHOP_PASSWORD }}
       ANNOTATIONS_ASSIGNMENT_TOKEN: ${{ secrets.ANNOTATIONS_ASSIGNMENT_TOKEN }}
+      CROSS_BROWSER_ASSIGNMENT_TOKEN: ${{ secrets.CROSS_BROWSER_ASSIGNMENT_TOKEN }}
+      CROSS_BROWSER_EMAIL: ${{ secrets.CROSS_BROWSER_EMAIL }}
+      CROSS_BROWSER_PASSWORD: ${{ secrets.CROSS_BROWSER_PASSWORD }}
 
     steps:
       - uses: actions/checkout@v6
@@ -44,7 +47,7 @@ jobs:
         run: npm ci
 
       - name: Install Playwright Browsers
-        run: npx playwright install chromium --with-deps
+        run: npx playwright install --with-deps chromium firefox webkit
 
       - name: Run Framework Setup Tests
         run: npx playwright test envtests.spec.ts
@@ -89,6 +92,17 @@ jobs:
           name: annotations-report
           path: playwright-report/
           retention-days: 30
+
+      - name: Run Cross-Browser Tests
+        if: ${{ !cancelled() }}
+        run: npx playwright test cross-browser.spec.ts --project=chromium --project=firefox --project=webkit
+
+      - name: Upload Cross-Browser Report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v5
+        with:
+          name: cross-browser-report
+          path: playwright-report/
 
       - name: Run Parameterized Tests
         if: ${{ !cancelled() }}

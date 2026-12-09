@@ -1,6 +1,6 @@
 
 import type { Page, Locator } from '@playwright/test';
-import { shopPage } from '../utils/urls';
+import { shopPage, crossBrowserShopPage } from '../utils/urls';
 
 export class LoginPage {
   private readonly email: Locator;
@@ -15,6 +15,10 @@ export class LoginPage {
 
   async open() {
     await this.page.goto(shopPage());
+  }
+
+  async openCrossBrowser() {
+    await this.page.goto(crossBrowserShopPage());
   }
 
   async signIn(email: string, password: string) {

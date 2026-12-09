@@ -73,4 +73,16 @@ export const env = {
   get annotationsAssignmentToken() {
   return required('ANNOTATIONS_ASSIGNMENT_TOKEN');
 },
+// Cross Browser Testing
+get crossBrowserAssignmentToken() {
+  return required('CROSS_BROWSER_ASSIGNMENT_TOKEN');
+},
+
+get crossBrowserEmail() {
+  return required('CROSS_BROWSER_EMAIL');
+},
+
+get crossBrowserPassword() {
+  return required('CROSS_BROWSER_PASSWORD');
+},
 };
