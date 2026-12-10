@@ -36,3 +36,6 @@ export const timeoutsPage = () =>
 
 export const globalSetupPage = () =>
     `/testing/global-setup/lab?a=${env.globalSetupAssignmentToken}`;
+
+export const allureReportsPage = () =>
+    `/testing/allure-reports/lab?a=${env.allureAssignmentToken}`;

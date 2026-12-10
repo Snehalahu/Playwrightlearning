@@ -110,4 +110,7 @@ get memberPassword() {
     return required('MEMBER_PASSWORD');
 },
 
+get allureAssignmentToken() {
+    return required('ALLURE_ASSIGNMENT_TOKEN');
+},
 };

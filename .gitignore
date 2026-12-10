@@ -12,3 +12,5 @@ playwright/.auth/
 .DS_Store
 Thumbs.db
 playwright/.auth/
+allure-results/
+allure-report/

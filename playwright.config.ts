@@ -11,12 +11,14 @@ dotenv.config({ path: path.resolve(__dirname, '.env') });
 export default defineConfig<MyOptions & TestOptions>({
 
   testDir: './e2e',
+
   timeout: 30 * 1000,
   globalTimeout: 10 * 60_000,
 
-expect: {
+  expect: {
     timeout: 5_000,
-},
+  },
+
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
 
@@ -24,7 +26,13 @@ expect: {
   maxFailures: process.env.CI ? 10 : undefined,
   retries: process.env.CI ? 1 : 0,
 
-  reporter: 'html',
+  reporter: [
+    ['list'],
+    ['html'],
+    ['allure-playwright', {
+        resultsDir: 'allure-results',
+    }],
+],
 
   use: {
     baseURL: process.env.BASE_URL,
@@ -35,8 +43,17 @@ expect: {
   },
 
   projects: [
+
+    {
+      name: 'setup',
+      testDir: './fixture',
+      testMatch: /global\.setup\.ts/,
+      teardown: 'cleanup',
+    },
+
     {
       name: 'default',
+      dependencies: ['setup'],
       testIgnore: [
         '**/chat.spec.ts',
         '**/cross-browser.spec.ts',
@@ -51,6 +68,7 @@ expect: {
 
     {
       name: 'alice',
+      dependencies: ['setup'],
       testMatch: '**/chat.spec.ts',
       use: {
         person: 'Alice',
@@ -59,6 +77,7 @@ expect: {
 
     {
       name: 'bob',
+      dependencies: ['setup'],
       testMatch: '**/chat.spec.ts',
       use: {
         person: 'Bob',
@@ -67,6 +86,7 @@ expect: {
 
     {
       name: 'chromium',
+      dependencies: ['setup'],
       testMatch: [
         '**/cross-browser.spec.ts',
         '**/advanced.spec.ts',
@@ -78,6 +98,7 @@ expect: {
 
     {
       name: 'firefox',
+      dependencies: ['setup'],
       testMatch: [
         '**/cross-browser.spec.ts',
         '**/advanced.spec.ts',
@@ -86,8 +107,10 @@ expect: {
         ...devices['Desktop Firefox'],
       },
     },
+
     {
       name: 'webkit',
+      dependencies: ['setup'],
       testMatch: [
         '**/cross-browser.spec.ts',
         '**/practice-page.spec.ts',
@@ -99,6 +122,7 @@ expect: {
 
     {
       name: 'usd',
+      dependencies: ['setup'],
       testMatch: '**/advanced-fixtures.spec.ts',
       use: {
         browserName: 'chromium',
@@ -108,6 +132,7 @@ expect: {
 
     {
       name: 'eu',
+      dependencies: ['setup'],
       testMatch: '**/advanced-fixtures.spec.ts',
       use: {
         browserName: 'chromium',
@@ -117,36 +142,31 @@ expect: {
 
     {
       name: 'mobile',
+      dependencies: ['setup'],
       testMatch: '**/advanced.spec.ts',
       use: {
         ...devices['Pixel 7'],
       },
     },
+
     {
-    name: 'setup',
-    testDir: './fixture',
-    testMatch: /global\.setup\.ts/,
-    teardown: 'cleanup',
-},
-
-{
-    name: 'cleanup',
-    testDir: './fixture',
-    testMatch: /global\.teardown\.ts/,
-    use: {
-        storageState: authFile,
-    },
-},
-
-{
-    name: 'members',
-    testMatch: '**/members.spec.ts',
-    dependencies: ['setup'],
-    use: {
+      name: 'members',
+      dependencies: ['setup'],
+      testMatch: '**/members.spec.ts',
+      use: {
         ...devices['Desktop Chrome'],
         storageState: authFile,
+      },
     },
-},
+
+    {
+      name: 'cleanup',
+      testDir: './fixture',
+      testMatch: /global\.teardown\.ts/,
+      use: {
+        storageState: authFile,
+      },
+    },
 
   ],
 });

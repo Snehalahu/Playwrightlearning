@@ -38,6 +38,7 @@ jobs:
       GLOBAL_SETUP_ASSIGNMENT_TOKEN: ${{ secrets.GLOBAL_SETUP_ASSIGNMENT_TOKEN }}
       MEMBER_USERNAME: ${{ secrets.MEMBER_USERNAME }}
       MEMBER_PASSWORD: ${{ secrets.MEMBER_PASSWORD }}
+      ALLURE_ASSIGNMENT_TOKEN: ${{ secrets.ALLURE_ASSIGNMENT_TOKEN }}
     steps:
       - uses: actions/checkout@v6
 
@@ -171,6 +172,26 @@ jobs:
           path: playwright-report/
           retention-days: 30
 
+      - name: Setup Java for Allure
+        uses: actions/setup-java@v4
+        with:
+         distribution: 'temurin'
+         java-version: '17'
+
+      - name: Assignment 12 - Allure Reports
+        run: npx playwright test allure.spec.ts --project=default --no-deps
+
+      - name: Generate Allure Report
+        if: always()
+        run: npx allure generate allure-results -o allure-report --clean
+
+      - name: Upload Allure Report
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+         name: allure-report
+         path: allure-report/
+         retention-days: 30
   parallel-shards:
     runs-on: ubuntu-latest
 
