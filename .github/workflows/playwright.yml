@@ -35,6 +35,9 @@ jobs:
       PARALLEL_ASSIGNMENT_TOKEN: ${{ secrets.PARALLEL_ASSIGNMENT_TOKEN }}
       PARAMETERIZED_TOKEN: ${{ secrets.PARAMETERIZED_TOKEN }}
       TIMEOUTS_ASSIGNMENT_TOKEN: ${{ secrets.TIMEOUTS_ASSIGNMENT_TOKEN }}
+      GLOBAL_SETUP_ASSIGNMENT_TOKEN: ${{ secrets.GLOBAL_SETUP_ASSIGNMENT_TOKEN }}
+      MEMBER_USERNAME: ${{ secrets.MEMBER_USERNAME }}
+      MEMBER_PASSWORD: ${{ secrets.MEMBER_PASSWORD }}
     steps:
       - uses: actions/checkout@v6
 
@@ -157,6 +160,17 @@ jobs:
           name: assignment-10-report
           path: playwright-report/
           retention-days: 30
+
+      - name: Assignment 11 - Global Setup and Teardown
+        run: npx playwright test --project=members
+      - name: Upload Assignment 11 Report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v5
+        with:
+          name: assignment-11-report
+          path: playwright-report/
+          retention-days: 30
+
   parallel-shards:
     runs-on: ubuntu-latest
 

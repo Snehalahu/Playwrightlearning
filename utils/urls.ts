@@ -33,3 +33,6 @@ export const parameterizedPage = (query = '') =>
 
 export const timeoutsPage = () =>
     `/testing/timeouts/lab?a=${env.timeoutsAssignmentToken}`;
+
+export const globalSetupPage = () =>
+    `/testing/global-setup/lab?a=${env.globalSetupAssignmentToken}`;

@@ -1,4 +1,4 @@
-
+import { authFile } from './utils/auth';
 import dotenv from 'dotenv';
 import path from 'path';
 import { defineConfig, devices } from '@playwright/test';
@@ -42,6 +42,7 @@ expect: {
         '**/cross-browser.spec.ts',
         '**/advanced-fixtures.spec.ts',
         '**/advanced.spec.ts',
+        '**/members.spec.ts',
       ],
       use: {
         browserName: 'chromium',
@@ -121,6 +122,31 @@ expect: {
         ...devices['Pixel 7'],
       },
     },
+    {
+    name: 'setup',
+    testDir: './fixture',
+    testMatch: /global\.setup\.ts/,
+    teardown: 'cleanup',
+},
+
+{
+    name: 'cleanup',
+    testDir: './fixture',
+    testMatch: /global\.teardown\.ts/,
+    use: {
+        storageState: authFile,
+    },
+},
+
+{
+    name: 'members',
+    testMatch: '**/members.spec.ts',
+    dependencies: ['setup'],
+    use: {
+        ...devices['Desktop Chrome'],
+        storageState: authFile,
+    },
+},
 
   ],
 });

@@ -16,7 +16,7 @@ test('cross-browser checkout', async ({
   );
 
   await productsPage.add(products.mug);
-await productsPage.add(products.notebook);
+  await productsPage.add(products.notebook);
   await productsPage.openCart();
   await cartPage.placeOrder();
 

@@ -11,3 +11,4 @@ playwright/.auth/
 .idea/
 .DS_Store
 Thumbs.db
+playwright/.auth/

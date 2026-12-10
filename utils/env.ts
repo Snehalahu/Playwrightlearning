@@ -98,5 +98,16 @@ get parameterizedToken() {
 get timeoutsAssignmentToken() {
     return required('TIMEOUTS_ASSIGNMENT_TOKEN');
 },
+get globalSetupAssignmentToken() {
+    return required('GLOBAL_SETUP_ASSIGNMENT_TOKEN');
+},
+
+get memberUsername() {
+    return required('MEMBER_USERNAME');
+},
+
+get memberPassword() {
+    return required('MEMBER_PASSWORD');
+},
 
 };
