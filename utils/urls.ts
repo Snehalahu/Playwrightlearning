@@ -30,3 +30,6 @@ export const practicePage = () =>
 
 export const parameterizedPage = (query = '') =>
   `${env.baseUrl}/testing/parameterize/lab?a=${env.parameterizedToken}${query}`;
+
+export const timeoutsPage = () =>
+    `/testing/timeouts/lab?a=${env.timeoutsAssignmentToken}`;

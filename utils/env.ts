@@ -95,5 +95,8 @@ get parallelAssignmentToken() {
 get parameterizedToken() {
   return required('PARAMETERIZED_TOKEN');
 },
+get timeoutsAssignmentToken() {
+    return required('TIMEOUTS_ASSIGNMENT_TOKEN');
+},
 
 };

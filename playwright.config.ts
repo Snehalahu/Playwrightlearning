@@ -11,8 +11,12 @@ dotenv.config({ path: path.resolve(__dirname, '.env') });
 export default defineConfig<MyOptions & TestOptions>({
 
   testDir: './e2e',
-  timeout: 60 * 1000,
+  timeout: 30 * 1000,
+  globalTimeout: 10 * 60_000,
 
+expect: {
+    timeout: 5_000,
+},
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
 
@@ -26,6 +30,8 @@ export default defineConfig<MyOptions & TestOptions>({
     baseURL: process.env.BASE_URL,
     trace: 'on-first-retry',
     headless: true,
+    actionTimeout: 10_000,
+    navigationTimeout: 30_000,
   },
 
   projects: [

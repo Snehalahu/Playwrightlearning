@@ -34,6 +34,7 @@ jobs:
       NEW_ASSIGNMENTTOKEN: ${{ secrets.NEW_ASSIGNMENTTOKEN }}
       PARALLEL_ASSIGNMENT_TOKEN: ${{ secrets.PARALLEL_ASSIGNMENT_TOKEN }}
       PARAMETERIZED_TOKEN: ${{ secrets.PARAMETERIZED_TOKEN }}
+      TIMEOUTS_ASSIGNMENT_TOKEN: ${{ secrets.TIMEOUTS_ASSIGNMENT_TOKEN }}
     steps:
       - uses: actions/checkout@v6
 
@@ -146,7 +147,16 @@ jobs:
         with:
           name: parallel-report
           path: playwright-report/
-      
+      - name: Assignment 10 - Timeouts
+        run: npx playwright test timeouts.spec.ts --project=default
+
+      - name: Upload Assignment 10 Report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v5
+        with:
+          name: assignment-10-report
+          path: playwright-report/
+          retention-days: 30
   parallel-shards:
     runs-on: ubuntu-latest
 
