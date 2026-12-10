@@ -35,8 +35,6 @@ expect: {
   },
 
   projects: [
-
-    // Previous assignments
     {
       name: 'default',
       testIgnore: [
@@ -50,7 +48,6 @@ expect: {
       },
     },
 
-    // Parameterized Tests
     {
       name: 'alice',
       testMatch: '**/chat.spec.ts',
@@ -67,7 +64,6 @@ expect: {
       },
     },
 
-    // Cross-Browser Testing + Advanced Annotations
     {
       name: 'chromium',
       testMatch: [
@@ -89,8 +85,6 @@ expect: {
         ...devices['Desktop Firefox'],
       },
     },
-
-    // Cross-Browser Testing + Basic Annotations
     {
       name: 'webkit',
       testMatch: [
@@ -102,7 +96,6 @@ expect: {
       },
     },
 
-    // Advanced Fixtures
     {
       name: 'usd',
       testMatch: '**/advanced-fixtures.spec.ts',
@@ -121,7 +114,6 @@ expect: {
       },
     },
 
-    // Advanced Annotations - Mobile
     {
       name: 'mobile',
       testMatch: '**/advanced.spec.ts',
