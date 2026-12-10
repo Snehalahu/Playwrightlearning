@@ -1,7 +1,7 @@
 
 import { test, expect } from '../fixture/fixtures';
 import { env } from '../utils/env';
-
+import { products } from '../test-data/products';
 test('cross-browser checkout', async ({
   loginPage,
   productsPage,
@@ -15,9 +15,8 @@ test('cross-browser checkout', async ({
     env.crossBrowserPassword
   );
 
-  await productsPage.add('Bug Hunter Mug');
-  await productsPage.add('Testing Notebook');
-
+  await productsPage.add(products.mug);
+await productsPage.add(products.notebook);
   await productsPage.openCart();
   await cartPage.placeOrder();
 
