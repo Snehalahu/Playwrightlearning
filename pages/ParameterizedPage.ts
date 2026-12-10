@@ -26,9 +26,11 @@ export class ParameterizedPage {
     this.couponResult = page.getByTestId('coupon-result');
   }
 
-  async navigate(query = '') {
-    await this.page.goto(parameterizedPage(query));
-  }
+ async navigate(query = '') {
+    await this.page.goto(parameterizedPage(query), {
+        waitUntil: 'load'
+    });
+}
 
   async greet(name: string) {
     await this.navigate(`&name=${encodeURIComponent(name)}`);

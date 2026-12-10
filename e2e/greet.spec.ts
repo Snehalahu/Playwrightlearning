@@ -1,32 +1,34 @@
-
 import { test, expect } from '@playwright/test';
 import { ParameterizedPage } from '../pages/ParameterizedPage';
-
-const people = [
-  { name: 'Alice', expected: 'Hello, Alice!' },
-  { name: 'Bob', expected: 'Hello, Bob!' },
-  { name: 'Charlie', expected: 'Hello, Charlie!' },
-];
+import { people } from '../test-data/people';
 
 for (const { name, expected } of people) {
-  test(`greets ${name}`, async ({ page }) => {
-    const greeter = new ParameterizedPage(page);
 
-    await greeter.greet(name);
-    await expect(greeter.greeting).toHaveText(expected);
-  });
-}
-for (const { name, expected } of people) {
-  test.describe(`greeting ${name}`, () => {
-    let greeter: ParameterizedPage;
+    test(`greets ${name}`, async ({ page }) => {
 
-    test.beforeEach(async ({ page }) => {
-      greeter = new ParameterizedPage(page);
-      await greeter.greet(name);
+        const lab = new ParameterizedPage(page);
+
+        await lab.greet(name);
+
+        await expect(lab.greeting).toHaveText(expected);
     });
-
-    test('shows the heading', async () => {
-      await expect(greeter.greeting).toHaveText(expected);
-    });
-  });
 }
+people.forEach(({ name, expected }) => {
+
+    test.describe(`greeting ${name}`, () => {
+
+        let lab: ParameterizedPage;
+
+        test.beforeEach(async ({ page }) => {
+
+            lab = new ParameterizedPage(page);
+
+            await lab.greet(name);
+        });
+
+        test('shows the heading', async () => {
+
+            await expect(lab.greeting).toHaveText(expected);
+        });
+    });
+});
