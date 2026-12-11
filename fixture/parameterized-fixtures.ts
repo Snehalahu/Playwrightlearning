@@ -1,11 +1,7 @@
 import { test as base } from '@playwright/test';
 import { ParameterizedPage } from '../pages/ParameterizedPage';
 
-export const people = [
-  { name: 'Alice', expected: 'Hello, Alice!' },
-  { name: 'Bob', expected: 'Hello, Bob!' },
-  { name: 'Charlie', expected: 'Hello, Charlie!' },
-];
+import { people } from '../test-data/people';
 
 export type TestOptions = {
   person: string;
@@ -29,4 +25,5 @@ export const test = base.extend<TestOptions>({
   },
 });
 
+export { people };
 export { expect } from '@playwright/test';

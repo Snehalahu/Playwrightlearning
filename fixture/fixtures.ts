@@ -1,34 +1,24 @@
 import { test as base } from '@playwright/test';
+
 import { LoginPage } from '../pages/LoginPage';
 import { ProductsPage } from '../pages/ProductsPage';
 import { CartPage } from '../pages/CartPage';
 
-export const products = {
-  mug: 'Bug Hunter Mug',
-  notebook: 'Testing Notebook',
-};
-
-export const checkoutData = {
-  plan: 'team',
-  coupon: 'SAVE10',
-  expectedTotal: '$36.00',
-};
-
-export const allureMetadata = {
-  epic: 'Shop',
-  feature: 'Checkout',
-  story: 'Apply a coupon',
-  severity: 'critical',
-  owner: 'qa-team',
-} as const;
+import { products } from '../test-data/products';
+import { checkoutData, allureMetadata } from '../test-data/allure-data';
 
 type MyFixtures = {
   loginPage: LoginPage;
   productsPage: ProductsPage;
   cartPage: CartPage;
+
+  products: typeof products;
+  checkoutData: typeof checkoutData;
+  allureMetadata: typeof allureMetadata;
 };
 
 export const test = base.extend<MyFixtures>({
+
   loginPage: async ({ page }, use) => {
     await use(new LoginPage(page));
   },
@@ -39,6 +29,18 @@ export const test = base.extend<MyFixtures>({
 
   cartPage: async ({ page }, use) => {
     await use(new CartPage(page));
+  },
+
+  products: async ({}, use) => {
+    await use([...products]);
+  },
+
+  checkoutData: async ({}, use) => {
+    await use({ ...checkoutData });
+  },
+
+  allureMetadata: async ({}, use) => {
+    await use({ ...allureMetadata });
   },
 });
 

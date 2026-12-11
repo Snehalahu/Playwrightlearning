@@ -1,11 +1,13 @@
 import { test, expect } from '../fixture/fixtures';
 import { env } from '../utils/env';
-import { products } from '../fixture/fixtures';
+
 test('checks out two products', async ({
   loginPage,
   productsPage,
   cartPage,
+  products,
 }) => {
+
   await loginPage.open();
 
   await loginPage.signIn(
@@ -13,8 +15,9 @@ test('checks out two products', async ({
     env.shopPassword
   );
 
-  await productsPage.add(products.mug);
-  await productsPage.add(products.notebook);
+  for (const product of products) {
+    await productsPage.add(product);
+  }
 
   await productsPage.openCart();
   await cartPage.placeOrder();
