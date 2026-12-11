@@ -13,7 +13,7 @@ export default defineConfig<MyOptions & TestOptions>({
   testDir: './e2e',
 
   timeout: 30 * 1000,
-  globalTimeout: 10 * 60_000,
+ globalTimeout: process.env.CI ? 30 * 60_000 : 0,
 
   expect: {
     timeout: 5_000,
@@ -28,7 +28,7 @@ export default defineConfig<MyOptions & TestOptions>({
 
   reporter: [
     ['list'],
-    ['html'],
+    ['html', { open: 'never' }],
     ['allure-playwright', {
         resultsDir: 'allure-results',
     }],
@@ -40,6 +40,7 @@ export default defineConfig<MyOptions & TestOptions>({
     headless: true,
     actionTimeout: 10_000,
     navigationTimeout: 30_000,
+    screenshot: 'on',
   },
 
   projects: [
@@ -85,41 +86,59 @@ export default defineConfig<MyOptions & TestOptions>({
     },
 
     {
-      name: 'chromium',
-      dependencies: ['setup'],
-      testMatch: [
-        '**/cross-browser.spec.ts',
-        '**/advanced.spec.ts',
-      ],
-      use: {
-        ...devices['Desktop Chrome'],
-      },
-    },
+  name: 'chromium',
 
-    {
-      name: 'firefox',
-      dependencies: ['setup'],
-      testMatch: [
-        '**/cross-browser.spec.ts',
-        '**/advanced.spec.ts',
-      ],
-      use: {
-        ...devices['Desktop Firefox'],
-      },
-    },
+  dependencies: ['setup'],
 
-    {
-      name: 'webkit',
-      dependencies: ['setup'],
-      testMatch: [
-        '**/cross-browser.spec.ts',
-        '**/practice-page.spec.ts',
-      ],
-      use: {
-        ...devices['Desktop Safari'],
-      },
-    },
+  testMatch: [
+    '**/cross-browser.spec.ts',
+    '**/advanced.spec.ts',
+    '**/practice-page.spec.ts',
+  ],
 
+  use: {
+    ...devices['Desktop Chrome'],
+  },
+},
+
+   {
+  name: 'firefox',
+
+  dependencies: ['setup'],
+
+  testMatch: [
+    '**/cross-browser.spec.ts',
+    '**/advanced.spec.ts',
+    '**/Signin.spec.ts',
+    '**/Signup.spec.ts',
+    '**/practice-page.spec.ts',
+    '**/allure.spec.ts',
+    '**/greet.spec.ts',
+  ],
+
+  use: {
+    ...devices['Desktop Firefox'],
+  },
+},
+
+   {
+  name: 'webkit',
+
+  dependencies: ['setup'],
+
+  testMatch: [
+    '**/cross-browser.spec.ts',
+    '**/practice-page.spec.ts',
+    '**/Signin.spec.ts',
+    '**/Signup.spec.ts',
+    '**/allure.spec.ts',
+    '**/greet.spec.ts',
+  ],
+
+  use: {
+    ...devices['Desktop Safari'],
+  },
+},
     {
       name: 'usd',
       dependencies: ['setup'],
