@@ -3,7 +3,15 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:list": "playwright test --list",
+    "test:cross-browser": "playwright test cross-browser.spec.ts --no-deps",
+    "test:smoke": "playwright test --grep @smoke --no-deps",
+    "report:generate": "allure generate allure-results -o allure-report --clean",
+    "report:open": "allure open allure-report"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
