@@ -219,7 +219,7 @@ jobs:
         run: npx playwright install chromium --with-deps
 
       - name: Run Parallel Shard
-        run: npx playwright test orders.spec.ts reports.spec.ts --shard=${{ matrix.shard }}/2
+        run: npx playwright test orders.spec.ts reports.spec.ts --shard=${{ matrix.shard }}/2 --no-deps
 
       - name: Upload Shard Report
         if: ${{ !cancelled() }}
