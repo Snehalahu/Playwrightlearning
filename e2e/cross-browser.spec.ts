@@ -1,7 +1,7 @@
 
 import { test, expect } from '../fixture/fixtures';
 import { env } from '../utils/env';
-import { products } from '../test-data/products';
+import { products } from '../fixture/fixtures';
 test('cross-browser checkout', async ({
   loginPage,
   productsPage,

@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { ParameterizedPage } from '../pages/ParameterizedPage';
-import { people } from '../test-data/people';
+import { people } from '../fixture/parameterized-fixtures';
 
 for (const { name, expected } of people) {
 

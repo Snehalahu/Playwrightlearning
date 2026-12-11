@@ -1,8 +1,26 @@
-
 import { test as base } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
 import { ProductsPage } from '../pages/ProductsPage';
 import { CartPage } from '../pages/CartPage';
+
+export const products = {
+  mug: 'Bug Hunter Mug',
+  notebook: 'Testing Notebook',
+};
+
+export const checkoutData = {
+  plan: 'team',
+  coupon: 'SAVE10',
+  expectedTotal: '$36.00',
+};
+
+export const allureMetadata = {
+  epic: 'Shop',
+  feature: 'Checkout',
+  story: 'Apply a coupon',
+  severity: 'critical',
+  owner: 'qa-team',
+} as const;
 
 type MyFixtures = {
   loginPage: LoginPage;

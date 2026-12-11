@@ -1,6 +1,11 @@
-
 import { test as base } from '@playwright/test';
 import { ParameterizedPage } from '../pages/ParameterizedPage';
+
+export const people = [
+  { name: 'Alice', expected: 'Hello, Alice!' },
+  { name: 'Bob', expected: 'Hello, Bob!' },
+  { name: 'Charlie', expected: 'Hello, Charlie!' },
+];
 
 export type TestOptions = {
   person: string;

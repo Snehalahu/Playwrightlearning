@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import * as allure from 'allure-js-commons';
 
 import { AllureCheckoutPage } from '../pages/AllureCheckoutPage';
-import { checkoutData, allureMetadata } from '../test-data/allure-data';
+import { checkoutData, allureMetadata } from '../fixture/fixtures';
 
 test('applies coupon and verifies checkout receipt', async ({ page }) => {
 

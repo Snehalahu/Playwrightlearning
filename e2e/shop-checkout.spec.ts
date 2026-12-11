@@ -1,6 +1,6 @@
 import { test, expect } from '../fixture/fixtures';
 import { env } from '../utils/env';
-import { products } from '../test-data/products';
+import { products } from '../fixture/fixtures';
 test('checks out two products', async ({
   loginPage,
   productsPage,
