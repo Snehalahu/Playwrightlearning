@@ -1,0 +1,31 @@
+{
+  "name": "playwrightinstallation",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:list": "playwright test --list",
+    "test:cross-browser": "playwright test cross-browser.spec.ts --no-deps",
+    "test:smoke": "playwright test --grep @smoke --no-deps",
+    "report:generate": "allure generate allure-results -o allure-report --clean",
+    "report:open": "allure open allure-report"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "allure-commandline": "^2.46.2",
+    "allure-js-commons": "^3.16.0",
+    "allure-playwright": "^3.16.0",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "csv-parse": "^7.0.3",
+    "dotenv": "^18.0.10"
+  }
+}
