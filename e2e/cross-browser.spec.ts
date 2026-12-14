@@ -5,7 +5,7 @@ test('cross-browser checkout', async ({
   loginPage,
   productsPage,
   cartPage,
-  products,
+  products
 }) => {
 
   await loginPage.openCrossBrowser();

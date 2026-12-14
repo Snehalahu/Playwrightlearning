@@ -1,51 +1,47 @@
-
-import { test, expect } from '@playwright/test';
-import { SignupPage } from '../pages/SignupPage';
+import { test, expect } from '../fixture/fixtures';
 import { env } from '../utils/env';
 
 test.describe('Sign Up', () => {
-  let signup: SignupPage;
 
-  test.beforeEach(async ({ page }) => {
-    signup = new SignupPage(page);
-    await signup.navigate();
+  test.beforeEach(async ({ signupPage }) => {
+    await signupPage.navigate();
   });
 
-  test('Empty form shows all five field errors', async () => {
-    await signup.submit();
+  test('Empty form shows all five field errors', async ({ signupPage }) => {
+    await signupPage.submit();
 
-    await expect(signup.nameError).toBeVisible();
-    await expect(signup.emailError).toBeVisible();
-    await expect(signup.passwordError).toBeVisible();
-    await expect(signup.confirmError).toBeVisible();
-    await expect(signup.termsError).toBeVisible();
+    await expect(signupPage.nameError).toBeVisible();
+    await expect(signupPage.emailError).toBeVisible();
+    await expect(signupPage.passwordError).toBeVisible();
+    await expect(signupPage.confirmError).toBeVisible();
+    await expect(signupPage.termsError).toBeVisible();
   });
 
-  test('Mismatched passwords show an error', async () => {
-    await signup.fillDetails(
+  test('Mismatched passwords show an error', async ({ signupPage }) => {
+    await signupPage.fillDetails(
       env.uiSignupName,
       env.uiSignupEmail,
       env.uiSignupPassword,
       `${env.uiSignupPassword}-invalid`
     );
 
-    await signup.acceptTerms();
-    await signup.submit();
+    await signupPage.acceptTerms();
+    await signupPage.submit();
 
-    await expect(signup.confirmError).toBeVisible();
+    await expect(signupPage.confirmError).toBeVisible();
   });
 
-  test('Valid details + terms show the success message', async () => {
-    await signup.fillDetails(
+  test('Valid details + terms show the success message', async ({ signupPage }) => {
+    await signupPage.fillDetails(
       env.uiSignupName,
       env.uiSignupEmail,
       env.uiSignupPassword,
       env.uiSignupPassword
     );
 
-    await signup.acceptTerms();
-    await signup.submit();
+    await signupPage.acceptTerms();
+    await signupPage.submit();
 
-    await expect(signup.successMessage).toBeVisible();
+    await expect(signupPage.successMessage).toBeVisible();
   });
 });

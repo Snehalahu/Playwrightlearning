@@ -1,12 +1,4 @@
-
-import { test, expect } from '@playwright/test';
-import { AdvancedAnnotationsPage } from '../pages/AdvancedAnnotationsPage';
-
-let advanced: AdvancedAnnotationsPage;
-
-test.beforeEach(async ({ page }) => {
-  advanced = new AdvancedAnnotationsPage(page);
-});
+import { test, expect } from '../fixture/fixtures';
 
 test.describe('Charts', () => {
 
@@ -15,27 +7,29 @@ test.describe('Charts', () => {
     'Charts need Chromium'
   );
 
-  test.beforeEach(async () => {
-    await advanced.navigate();
+  test.beforeEach(async ({ advancedAnnotationsPage }) => {
+    await advancedAnnotationsPage.navigate();
   });
 
-  test('revenue chart shows 6 months', async () => {
-    await expect(advanced.chartBars).toHaveCount(6);
+  test('revenue chart shows 6 months', async ({
+    advancedAnnotationsPage
+  }) => {
+    await expect(advancedAnnotationsPage.chartBars).toHaveCount(6);
   });
 });
 
 test.describe('Settings', () => {
 
-  test.beforeEach(async ({ isMobile }) => {
+  test.beforeEach(async ({ advancedAnnotationsPage, isMobile }) => {
     test.fixme(isMobile, 'Settings are not on mobile yet');
 
-    await advanced.navigate();
+    await advancedAnnotationsPage.navigate();
   });
 
-  test('turn on email alerts', async () => {
-    await advanced.enableEmailAlerts();
+  test('turn on email alerts', async ({ advancedAnnotationsPage }) => {
+    await advancedAnnotationsPage.enableEmailAlerts();
 
-    await expect(advanced.emailAlerts).toBeChecked();
+    await expect(advancedAnnotationsPage.emailAlerts).toBeChecked();
   });
 });
 
@@ -46,8 +40,8 @@ test.describe('Reports', {
   },
 }, () => {
 
-  test.beforeEach(async () => {
-    await advanced.navigate();
+  test.beforeEach(async ({ advancedAnnotationsPage }) => {
+    await advancedAnnotationsPage.navigate();
   });
 
   test('daily summary @fast', {
@@ -61,27 +55,30 @@ test.describe('Reports', {
         description: 'reports team',
       },
     ],
-  }, async () => {
+  }, async ({ advancedAnnotationsPage }) => {
 
     test.info().annotations.push({
       type: '_runId',
       description: String(Date.now()),
     });
 
-    await expect(advanced.dailyReport).toBeVisible();
+    await expect(advancedAnnotationsPage.dailyReport).toBeVisible();
   });
 
-  test('full year report @slow', async () => {
-    await expect(advanced.yearlyReport).toBeVisible();
+  test('full year report @slow', async ({ advancedAnnotationsPage }) => {
+    await expect(advancedAnnotationsPage.yearlyReport).toBeVisible();
   });
 
-  test.skip('export to PDF', async () => {
-    await advanced.exportReport();
+  test.skip('export to PDF', async ({ advancedAnnotationsPage }) => {
+    await advancedAnnotationsPage.exportReport();
   });
 });
 
-test('Open advanced annotations practice page', async ({ page }) => {
-  await advanced.navigate();
+test('Open advanced annotations practice page', async ({
+  page,
+  advancedAnnotationsPage
+}) => {
+  await advancedAnnotationsPage.navigate();
 
   await expect(page).toHaveURL(/annotations-advanced\/lab/);
 });

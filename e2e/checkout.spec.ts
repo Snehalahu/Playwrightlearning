@@ -1,30 +1,27 @@
-
-import { test, expect } from '@playwright/test';
-import { ParallelRunsPage } from '../pages/ParallelRunsPage';
+import { test, expect } from '../fixture/fixtures';
 
 test.describe('Checkout', () => {
 
   test.describe.configure({ mode: 'serial' });
 
-  let checkout: ParallelRunsPage;
-
-  test.beforeEach(async ({ page }) => {
-    checkout = new ParallelRunsPage(page);
-    await checkout.navigate();
+  test.beforeEach(async ({ parallelRunsPage }) => {
+    await parallelRunsPage.navigate();
   });
 
-  test('cart is ready', async () => {
-    await expect(checkout.cartStatus).toHaveText('Ready');
+  test('cart is ready', async ({ parallelRunsPage }) => {
+    await expect(parallelRunsPage.cartStatus)
+      .toHaveText('Ready');
   });
 
-  test('payment goes through', async () => {
-    await checkout.makePayment();
+  test('payment goes through', async ({ parallelRunsPage }) => {
+    await parallelRunsPage.makePayment();
 
-    await expect(checkout.paymentStatus).toHaveText('Paid');
+    await expect(parallelRunsPage.paymentStatus)
+      .toHaveText('Paid');
   });
 
-  test('order is confirmed', async () => {
-    await expect(checkout.orderConfirmation)
+  test('order is confirmed', async ({ parallelRunsPage }) => {
+    await expect(parallelRunsPage.orderConfirmation)
       .toHaveText('Confirmed');
   });
 });

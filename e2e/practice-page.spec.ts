@@ -1,16 +1,11 @@
-
-import { test, expect } from '@playwright/test';
-import { AnnotationsPage } from '../pages/AnnotationsPage';
+import { test, expect } from '../fixture/fixtures';
 
 test.describe('annotations practice page', {
   tag: '@practice',
 }, () => {
 
-  let annotations: AnnotationsPage;
-
-  test.beforeEach(async ({ page }) => {
-    annotations = new AnnotationsPage(page);
-    await annotations.navigate();
+  test.beforeEach(async ({ annotationsPage }) => {
+    await annotationsPage.navigate();
   });
 
   test('SAVE10 takes 10% off', {
@@ -19,25 +14,25 @@ test.describe('annotations practice page', {
       type: 'issue',
       description: 'SAVE10 gives 20% off',
     },
-  }, async () => {
+  }, async ({ annotationsPage }) => {
 
     test.fail();
 
-    await annotations.applyCoupon('SAVE10');
+    await annotationsPage.applyCoupon('SAVE10');
 
-    await expect(annotations.orderTotal)
+    await expect(annotationsPage.orderTotal)
       .toHaveText('$72.00');
   });
 
   test('export CSV', {
     tag: '@regression',
-  }, async () => {
+  }, async ({ annotationsPage }) => {
 
     test.slow();
 
-    await annotations.exportCSV();
+    await annotationsPage.exportCSV();
 
-    await expect(annotations.exportStatus)
+    await expect(annotationsPage.exportStatus)
       .toHaveText('Export ready', { timeout: 45_000 });
   });
 
@@ -47,7 +42,7 @@ test.describe('annotations practice page', {
 
   test('copy link', {
     tag: '@smoke',
-  }, async ({ browserName }) => {
+  }, async ({ annotationsPage, browserName }) => {
 
     test.skip(
       browserName === 'webkit',
@@ -59,9 +54,9 @@ test.describe('annotations practice page', {
       description: browserName,
     });
 
-    await annotations.copyOrderLink();
+    await annotationsPage.copyOrderLink();
 
-    await expect(annotations.copyStatus)
+    await expect(annotationsPage.copyStatus)
       .toHaveText('Link copied');
   });
 });

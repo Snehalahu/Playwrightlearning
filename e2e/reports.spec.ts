@@ -1,6 +1,4 @@
-
-import { test, expect } from '@playwright/test';
-import { ParallelRunsPage } from '../pages/ParallelRunsPage';
+import { test, expect } from '../fixture/fixtures';
 
 test.describe('Parallel reports', () => {
 
@@ -8,14 +6,12 @@ test.describe('Parallel reports', () => {
 
   for (const name of ['daily', 'weekly', 'monthly', 'yearly']) {
 
-    test(`${name} report`, async ({ page }) => {
+    test(`${name} report`, async ({ parallelRunsPage }) => {
 
-      const reports = new ParallelRunsPage(page);
+      await parallelRunsPage.navigate();
+      await parallelRunsPage.generateReport(name);
 
-      await reports.navigate();
-      await reports.generateReport(name);
-
-      await expect(reports.reportStatus(name))
+      await expect(parallelRunsPage.reportStatus(name))
         .toHaveText('Ready');
 
     });

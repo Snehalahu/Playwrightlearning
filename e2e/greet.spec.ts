@@ -1,34 +1,33 @@
-import { test, expect } from '@playwright/test';
-import { ParameterizedPage } from '../pages/ParameterizedPage';
-import { people } from '../fixture/parameterized-fixtures';
+import {
+  parameterizedTest as test,
+  expect,
+  people
+} from '../fixture/parameterized-fixtures';
 
 for (const { name, expected } of people) {
 
-    test(`greets ${name}`, async ({ page }) => {
+  test(`greets ${name}`, async ({ parameterizedPage }) => {
 
-        const lab = new ParameterizedPage(page);
+    await parameterizedPage.greet(name);
 
-        await lab.greet(name);
-
-        await expect(lab.greeting).toHaveText(expected);
-    });
+    await expect(parameterizedPage.greeting)
+      .toHaveText(expected);
+  });
 }
+
 people.forEach(({ name, expected }) => {
 
-    test.describe(`greeting ${name}`, () => {
+  test.describe(`greeting ${name}`, () => {
 
-        let lab: ParameterizedPage;
+    test.beforeEach(async ({ parameterizedPage }) => {
 
-        test.beforeEach(async ({ page }) => {
-
-            lab = new ParameterizedPage(page);
-
-            await lab.greet(name);
-        });
-
-        test('shows the heading', async () => {
-
-            await expect(lab.greeting).toHaveText(expected);
-        });
+      await parameterizedPage.greet(name);
     });
+
+    test('shows the heading', async ({ parameterizedPage }) => {
+
+      await expect(parameterizedPage.greeting)
+        .toHaveText(expected);
+    });
+  });
 });

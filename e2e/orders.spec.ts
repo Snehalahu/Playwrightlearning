@@ -1,6 +1,4 @@
-
-import { test, expect } from '@playwright/test';
-import { ParallelRunsPage } from '../pages/ParallelRunsPage';
+import { test, expect } from '../fixture/fixtures';
 
 const testCases = [
   'create an order',
@@ -8,9 +6,8 @@ const testCases = [
 ];
 
 for (const title of testCases) {
-  test(title, async ({ page }, testInfo) => {
+  test(title, async ({ parallelRunsPage }, testInfo) => {
 
-    const orders = new ParallelRunsPage(page);
     const id = `order-${testInfo.testId}`;
 
     testInfo.annotations.push({
@@ -18,10 +15,10 @@ for (const title of testCases) {
       description: id,
     });
 
-    await orders.navigate();
-    await orders.createOrder(id);
+    await parallelRunsPage.navigate();
+    await parallelRunsPage.createOrder(id);
 
-    await expect(orders.orderResult)
+    await expect(parallelRunsPage.orderResult)
       .toHaveText(`Order ${id} created`);
   });
 }

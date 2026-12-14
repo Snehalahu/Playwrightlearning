@@ -1,6 +1,6 @@
-
 import { test as base } from '@playwright/test';
 import { advancedFixturesPage } from '../../utils/urls';
+import { AdvancedFixturesPage } from '../../pages/AdvancedFixturesPage';
 
 export type MyOptions = {
   currency: string;
@@ -8,6 +8,7 @@ export type MyOptions = {
 
 type ShopFixtures = {
   saveLogs: void;
+  shop: AdvancedFixturesPage;
 };
 
 type WorkerFixtures = {
@@ -19,6 +20,10 @@ export const shopTest = base.extend<
   WorkerFixtures
 >({
   currency: ['USD', { option: true }],
+
+  shop: async ({ page }, use) => {
+    await use(new AdvancedFixturesPage(page));
+  },
 
   saveLogs: [
     async ({ page }, use, testInfo) => {
