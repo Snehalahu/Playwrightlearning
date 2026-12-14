@@ -1,12 +1,11 @@
-import { test, expect } from '@playwright/test';
-import { MembersPage } from '../pages/MembersPage';
+import { test, expect } from '../fixture/fixtures';
 
-test('opens the account already signed in', async ({ page }) => {
+test('opens the account already signed in',
+    async ({ membersPage }) => {
 
-    const members = new MembersPage(page);
+        await membersPage.navigate();
 
-    await members.navigate();
-
-    await expect(members.sessionSource)
-        .toHaveText('Restored from saved state');
-});
+        await expect(membersPage.sessionSource)
+            .toHaveText('Restored from saved state');
+    }
+);

@@ -1,11 +1,8 @@
-import { test as teardown } from '@playwright/test';
-import { MembersPage } from '../pages/MembersPage';
+import { test as teardown } from './fixtures';
 
-teardown('sign out', async ({ page }) => {
+teardown('sign out', async ({ membersPage }) => {
 
-    const members = new MembersPage(page);
+    await membersPage.navigate();
 
-    await members.navigate();
-
-    await members.signOut();
+    await membersPage.signOut();
 });

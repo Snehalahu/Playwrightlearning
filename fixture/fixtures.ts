@@ -9,10 +9,12 @@ import { CartPage } from '../pages/CartPage';
 import { AnnotationsPage } from '../pages/AnnotationsPage';
 import { AdvancedAnnotationsPage } from '../pages/AdvancedAnnotationsPage';
 import { ParallelRunsPage } from '../pages/ParallelRunsPage';
+import { MembersPage } from '../pages/MembersPage';
+import { AllureCheckoutPage } from '../pages/AllureCheckoutPage';
 
 import { products } from '../test-data/products';
 import { checkoutData, allureMetadata } from '../test-data/allure-data';
-
+import { Logger } from '../utils/logger';
 type MyFixtures = {
   envLoginPage: EnvLoginPage;
   signinPage: SigninPage;
@@ -23,7 +25,9 @@ type MyFixtures = {
   annotationsPage: AnnotationsPage;
   advancedAnnotationsPage: AdvancedAnnotationsPage;
   parallelRunsPage: ParallelRunsPage;
-
+  membersPage: MembersPage;
+  allureCheckoutPage: AllureCheckoutPage;
+  logger: Logger;
   products: typeof products;
   checkoutData: typeof checkoutData;
   allureMetadata: typeof allureMetadata;
@@ -67,6 +71,14 @@ export const test = base.extend<MyFixtures>({
     await use(new ParallelRunsPage(page));
   },
 
+  membersPage: async ({ page }, use) => {
+    await use(new MembersPage(page));
+  },
+
+  allureCheckoutPage: async ({ page }, use) => {
+    await use(new AllureCheckoutPage(page));
+  },
+
   products: async ({}, use) => {
     await use([...products]);
   },
@@ -77,6 +89,9 @@ export const test = base.extend<MyFixtures>({
 
   allureMetadata: async ({}, use) => {
     await use({ ...allureMetadata });
+  },
+  logger: async ({}, use) => {
+    await use(new Logger());
   },
 });
 
