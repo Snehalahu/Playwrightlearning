@@ -14,3 +14,4 @@ Thumbs.db
 playwright/.auth/
 allure-results/
 allure-report/
+execution.log
