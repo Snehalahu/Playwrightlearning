@@ -1,0 +1,48 @@
+[2026-12-15T06:45:51.427Z] [INFO] Navigating to annotations practice page
+[2026-12-15T06:45:51.490Z] [INFO] Navigating to annotations practice page
+[2026-12-15T06:45:52.105Z] [INFO] Navigation completed
+[2026-12-15T06:45:52.106Z] [INFO] Navigation completed
+[2026-12-15T06:45:52.107Z] [WARN] Test is marked as expected to fail due to known issue
+[2026-12-15T06:45:52.108Z] [DEBUG] Slow test annotation enabled
+[2026-12-15T06:45:52.108Z] [INFO] Applying discount coupon SAVE10
+[2026-12-15T06:45:52.109Z] [INFO] Starting CSV export
+[2026-12-15T06:46:02.573Z] [INFO] Navigating to annotations practice page
+[2026-12-15T06:46:02.869Z] [INFO] Navigation completed
+[2026-12-15T06:46:02.870Z] [DEBUG] Current browser: chromium
+[2026-12-15T06:46:02.871Z] [INFO] Copying order link
+[2026-12-15T06:46:03.852Z] [INFO] Navigating to annotations practice page
+[2026-12-15T06:46:04.118Z] [INFO] Navigation completed
+[2026-12-15T06:46:04.120Z] [WARN] Test is marked as expected to fail due to known issue
+[2026-12-15T06:46:04.121Z] [INFO] Applying discount coupon SAVE10
+[2026-12-15T06:46:14.164Z] [INFO] Navigating to annotations practice page
+[2026-12-15T06:46:14.425Z] [INFO] Navigating to annotations practice page
+[2026-12-15T06:46:14.674Z] [INFO] Navigation completed
+[2026-12-15T06:46:14.676Z] [DEBUG] Current browser: chromium
+[2026-12-15T06:46:14.677Z] [INFO] Copying order link
+[2026-12-15T06:46:14.721Z] [INFO] Navigation completed
+[2026-12-15T06:46:14.723Z] [DEBUG] Slow test annotation enabled
+[2026-12-15T06:46:14.724Z] [INFO] Starting CSV export
+[2026-12-15T06:46:29.141Z] [INFO] Navigating to annotations practice page
+[2026-12-15T06:46:30.224Z] [INFO] Navigation completed
+[2026-12-15T06:46:30.226Z] [WARN] Test is marked as expected to fail due to known issue
+[2026-12-15T06:46:30.227Z] [INFO] Applying discount coupon SAVE10
+[2026-12-15T06:46:30.748Z] [INFO] Navigating to annotations practice page
+[2026-12-15T06:46:32.512Z] [INFO] Navigation completed
+[2026-12-15T06:46:32.514Z] [DEBUG] Slow test annotation enabled
+[2026-12-15T06:46:32.514Z] [INFO] Starting CSV export
+[2026-12-15T06:46:40.890Z] [INFO] Navigating to annotations practice page
+[2026-12-15T06:46:42.181Z] [INFO] Navigation completed
+[2026-12-15T06:46:42.183Z] [DEBUG] Current browser: firefox
+[2026-12-15T06:46:42.184Z] [INFO] Copying order link
+[2026-12-15T06:46:45.689Z] [INFO] Navigating to annotations practice page
+[2026-12-15T06:46:47.040Z] [INFO] Navigation completed
+[2026-12-15T06:46:47.042Z] [WARN] Test is marked as expected to fail due to known issue
+[2026-12-15T06:46:47.042Z] [INFO] Applying discount coupon SAVE10
+[2026-12-15T06:46:57.017Z] [INFO] Navigating to annotations practice page
+[2026-12-15T06:46:57.874Z] [INFO] Navigation completed
+[2026-12-15T06:46:57.875Z] [DEBUG] Slow test annotation enabled
+[2026-12-15T06:46:57.881Z] [INFO] Starting CSV export
+[2026-12-15T06:46:59.272Z] [INFO] Navigating to annotations practice page
+[2026-12-15T06:46:59.698Z] [INFO] Navigation completed
+[2026-12-15T06:46:59.700Z] [DEBUG] Current browser: webkit
+[2026-12-15T06:46:59.701Z] [WARN] Skipping test because clipboard is not supported on WebKit

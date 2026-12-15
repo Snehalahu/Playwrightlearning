@@ -1,4 +1,4 @@
-import { test as base } from '@playwright/test';
+import { loggerTest as base } from './logger-fixtures';
 
 import { EnvLoginPage } from '../pages/EnvLoginPage';
 import { SigninPage } from '../pages/SigninPage';
@@ -14,7 +14,7 @@ import { AllureCheckoutPage } from '../pages/AllureCheckoutPage';
 
 import { products } from '../test-data/products';
 import { checkoutData, allureMetadata } from '../test-data/allure-data';
-import { Logger } from '../utils/logger';
+
 type MyFixtures = {
   envLoginPage: EnvLoginPage;
   signinPage: SigninPage;
@@ -27,7 +27,7 @@ type MyFixtures = {
   parallelRunsPage: ParallelRunsPage;
   membersPage: MembersPage;
   allureCheckoutPage: AllureCheckoutPage;
-  logger: Logger;
+
   products: typeof products;
   checkoutData: typeof checkoutData;
   allureMetadata: typeof allureMetadata;
@@ -89,9 +89,6 @@ export const test = base.extend<MyFixtures>({
 
   allureMetadata: async ({}, use) => {
     await use({ ...allureMetadata });
-  },
-  logger: async ({}, use) => {
-    await use(new Logger());
   },
 });
 

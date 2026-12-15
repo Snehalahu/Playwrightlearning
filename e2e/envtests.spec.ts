@@ -4,13 +4,11 @@ import { env } from '../utils/env';
 test.describe('Framework Setup', () => {
 
   test.beforeEach(async ({ envLoginPage, logger }) => {
-
     logger.info('Navigating to login page');
 
     await envLoginPage.navigate();
 
     logger.info('Navigation to login page completed');
-
   });
 
   test('Sign in with the credentials from your .env file',
@@ -27,7 +25,6 @@ test.describe('Framework Setup', () => {
       await expect(envLoginPage.successMessage).toBeVisible();
 
       logger.info('Valid login test passed');
-
     }
   );
 
@@ -45,7 +42,6 @@ test.describe('Framework Setup', () => {
       await expect(envLoginPage.errorMessage).toBeVisible();
 
       logger.info('Invalid login test passed');
-
     }
   );
 });

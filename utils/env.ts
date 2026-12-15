@@ -114,3 +114,5 @@ get allureAssignmentToken() {
     return required('ALLURE_ASSIGNMENT_TOKEN');
 },
 };
+
+export const authFile = 'playwright/.auth/user.json';

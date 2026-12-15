@@ -1,8 +1,8 @@
-
 import type { Page, Locator } from '@playwright/test';
 import { signupPage } from '../utils/urls';
 
 export class SignupPage {
+
   private readonly name: Locator;
   private readonly email: Locator;
   private readonly password: Locator;
@@ -57,4 +57,3 @@ export class SignupPage {
     await this.submitButton.click();
   }
 }
-

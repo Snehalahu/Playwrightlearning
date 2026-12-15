@@ -2,13 +2,7 @@ import { test, expect } from '../fixture/fixtures';
 import { env } from '../utils/env';
 
 test('cross-browser checkout', async ({
-  loginPage,
-  productsPage,
-  cartPage,
-  products,
-  browserName,
-  logger,
-}) => {
+  loginPage,productsPage,cartPage,products,browserName,logger,}) => {
 
   logger.info(`Starting checkout test on ${browserName}`);
 
